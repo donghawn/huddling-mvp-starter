@@ -2,17 +2,21 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { reviewSentences } from "@/app/actions";
+import { recordCompleted, reviewSentences } from "@/app/actions";
 import { splitSentences } from "@/lib/check/sentences";
 import {
   type Decision,
+  clearCompletion,
   getVisitorId,
+  parseStoredCompletion,
   parseStoredCheck,
   parseStoredDecisions,
   parseStoredReview,
+  readCompletionRaw,
   readCurrentCheckRaw,
   readDecisionsRaw,
   readReviewRaw,
+  saveCompletion,
   saveDecisions,
   saveReview,
   subscribeToStorage,
@@ -43,6 +47,11 @@ export function SentenceList() {
   const decisionsRaw = useSyncExternalStore(
     subscribeToStorage,
     readDecisionsRaw,
+    getNotLoaded,
+  );
+  const completionRaw = useSyncExternalStore(
+    subscribeToStorage,
+    readCompletionRaw,
     getNotLoaded,
   );
   // 검사에 실패한 문서 번호. '다시 검사'를 누르면 비운다.
@@ -103,6 +112,65 @@ export function SentenceList() {
       .catch(() => setFailedCheckId(checkId))
       .finally(() => reviewsInFlight.delete(checkId));
   }, [needsReview, check, sentences]);
+
+  // 이 문서의 '확인 완료' 표시
+  const completion = useMemo(() => {
+    if (!check || completionRaw === NOT_LOADED) return null;
+    const stored = parseStoredCompletion(completionRaw);
+    return stored && stored.checkId === check.checkId ? stored : null;
+  }, [check, completionRaw]);
+
+  // 표시된 문장을 어떻게 확인했는지 센다. 검사 전이면 null.
+  // '바꿈'은 제안 문장이 생기는 S5 전까지 항상 0이다.
+  const tally = useMemo(() => {
+    if (!reviews) return null;
+    let flagged = 0;
+    let edited = 0;
+    let kept = 0;
+    reviews.forEach((review, index) => {
+      if (!review.unsupported) return;
+      flagged += 1;
+      const decision = decisions[index];
+      if (decision?.action === "edited") edited += 1;
+      if (decision?.action === "kept") kept += 1;
+    });
+    return { flagged, replaced: 0, edited, kept };
+  }, [reviews, decisions]);
+
+  const allConfirmed =
+    tally !== null && tally.edited + tally.kept === tally.flagged;
+  const checkId = check?.checkId ?? null;
+  const completionLoaded = completionRaw !== NOT_LOADED;
+  const hasCompletion = completion !== null;
+
+  // 모두 확인하면 '확인 완료'를 붙이고 숫자만 서버에 기록한다.
+  // 되돌려서 남은 문장이 생기면 '확인 완료'를 뗀다. (S8)
+  useEffect(() => {
+    if (!checkId || !tally || !completionLoaded) return;
+    if (allConfirmed && !hasCompletion) {
+      // 방금 이미 붙였으면 다시 기록하지 않는다. (같은 완료를 두 번 세지 않게)
+      const saved = parseStoredCompletion(readCompletionRaw());
+      if (saved?.checkId === checkId) return;
+      saveCompletion({
+        checkId,
+        completedAt: new Date().toISOString(),
+        flaggedCount: tally.flagged,
+        replacedCount: tally.replaced,
+        editedCount: tally.edited,
+        keptCount: tally.kept,
+      });
+      recordCompleted({
+        visitorId: getVisitorId(),
+        checkId,
+        flaggedCount: tally.flagged,
+        replacedCount: tally.replaced,
+        editedCount: tally.edited,
+        keptCount: tally.kept,
+      }).catch((error) => console.error("완료 기록 실패:", error));
+    } else if (!allConfirmed && hasCompletion) {
+      clearCompletion();
+    }
+  }, [checkId, tally, allConfirmed, hasCompletion, completionLoaded]);
 
   if (!loaded) {
     return <p className="text-neutral-500">불러오는 중…</p>;
@@ -177,6 +245,24 @@ export function SentenceList() {
             </p>
           ) : (
             <p className="font-semibold">표시된 문장이 없어요.</p>
+          )}
+          {reviews !== null && flaggedCount > confirmedCount && (
+            <p>
+              아직 {(flaggedCount - confirmedCount).toLocaleString()}개
+              남았어요. 모두 확인하면 &apos;확인 완료&apos;가 붙어요.
+            </p>
+          )}
+          {completion && allConfirmed && (
+            <div className="rounded border border-green-600 bg-green-600/10 p-3">
+              <p className="font-semibold text-green-700">확인 완료</p>
+              <p className="text-sm">
+                {new Date(completion.completedAt).toLocaleDateString("ko-KR")}{" "}
+                확인 · 표시된 문장 {completion.flaggedCount.toLocaleString()}개
+                (바꿈 {completion.replacedCount.toLocaleString()}개, 고침{" "}
+                {completion.editedCount.toLocaleString()}개, 그대로 둠{" "}
+                {completion.keptCount.toLocaleString()}개)
+              </p>
+            </div>
           )}
           {reviews !== null && (
             <p className="text-sm text-neutral-500">

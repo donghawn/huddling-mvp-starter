@@ -6,6 +6,7 @@ import type { SentenceReview } from "./review";
 const CURRENT_CHECK_KEY = "doc-check:current";
 const REVIEW_RESULT_KEY = "doc-check:review";
 const DECISIONS_KEY = "doc-check:decisions";
+const COMPLETION_KEY = "doc-check:completion";
 const VISITOR_ID_KEY = "doc-check:visitor-id";
 
 export type StoredCheck = {
@@ -32,6 +33,17 @@ export type StoredDecisions = {
   checkId: string;
   // 문장 순서(0부터) → 고른 것. 아직 고르지 않은 문장은 들어 있지 않다.
   decisions: Record<string, Decision>;
+};
+
+// 표시된 문장을 모두 확인했다는 표시 (S8)
+export type StoredCompletion = {
+  checkId: string;
+  // 모두 확인한 때
+  completedAt: string;
+  flaggedCount: number;
+  replacedCount: number;
+  editedCount: number;
+  keptCount: number;
 };
 
 // 저장한 내용이 바뀌면 화면에 알려 준다.
@@ -64,6 +76,15 @@ export function saveDecisions(decisions: StoredDecisions) {
   write(DECISIONS_KEY, decisions);
 }
 
+export function saveCompletion(completion: StoredCompletion) {
+  write(COMPLETION_KEY, completion);
+}
+
+export function clearCompletion() {
+  window.localStorage.removeItem(COMPLETION_KEY);
+  listeners.forEach((listener) => listener());
+}
+
 // 저장된 글자 그대로 돌려준다. 없으면 null.
 export function readCurrentCheckRaw(): string | null {
   return window.localStorage.getItem(CURRENT_CHECK_KEY);
@@ -75,6 +96,10 @@ export function readReviewRaw(): string | null {
 
 export function readDecisionsRaw(): string | null {
   return window.localStorage.getItem(DECISIONS_KEY);
+}
+
+export function readCompletionRaw(): string | null {
+  return window.localStorage.getItem(COMPLETION_KEY);
 }
 
 export function parseStoredCheck(raw: string | null): StoredCheck | null {
@@ -141,6 +166,30 @@ export function parseStoredDecisions(
     }
   } catch {
     // 깨져 있으면 아직 아무것도 고르지 않은 것으로 본다.
+  }
+  return null;
+}
+
+export function parseStoredCompletion(
+  raw: string | null,
+): StoredCompletion | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<StoredCompletion>;
+    if (
+      typeof value.checkId === "string" &&
+      typeof value.completedAt === "string" &&
+      [
+        value.flaggedCount,
+        value.replacedCount,
+        value.editedCount,
+        value.keptCount,
+      ].every((count) => typeof count === "number")
+    ) {
+      return value as StoredCompletion;
+    }
+  } catch {
+    // 깨져 있으면 아직 확인을 마치지 않은 것으로 본다.
   }
   return null;
 }

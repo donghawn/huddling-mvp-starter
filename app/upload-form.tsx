@@ -125,7 +125,8 @@ function TextField(props: {
       <p
         className={`text-right text-sm ${isOver ? "font-semibold text-red-600" : "text-neutral-500"}`}
       >
-        {props.value.length.toLocaleString()} / {props.maxLength.toLocaleString()}자
+        {props.value.length.toLocaleString()} /{" "}
+        {props.maxLength.toLocaleString()}자
       </p>
     </div>
   );
