@@ -47,9 +47,14 @@ export function SourcePanel(props: {
               ? " 가장 비슷한 부분에 색을 칠했어요."
               : " 비슷한 부분도 없어요."}
           </p>
-        ) : (
+        ) : found ? (
           <p className="font-semibold">
             {focus.sentenceNumber}번 문장과 관련된 부분에 색을 칠했어요.
+          </p>
+        ) : (
+          <p className="text-neutral-500">
+            {focus.sentenceNumber}번 문장과 관련된 부분을 바탕 자료에서 찾지
+            못했어요.
           </p>
         )}
       </div>

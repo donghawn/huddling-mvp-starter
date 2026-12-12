@@ -7,6 +7,8 @@ import {
   buildHandoffText,
   completionSummary,
 } from "@/lib/check/final-document";
+import { isFlagged } from "@/lib/check/flags";
+import { DAILY_REVIEW_LIMIT } from "@/lib/check/limits";
 import { splitSentences } from "@/lib/check/sentences";
 import {
   type Decision,
@@ -60,7 +62,11 @@ export function SentenceList() {
     getNotLoaded,
   );
   // 검사에 실패한 문서 번호. '다시 검사'를 누르면 비운다.
-  const [failedCheckId, setFailedCheckId] = useState<string | null>(null);
+  const [failure, setFailure] = useState<{
+    checkId: string;
+    // limit: 오늘 횟수를 모두 썼다. failed: 그 밖의 이유.
+    reason: "limit" | "failed";
+  } | null>(null);
   // 누른 문장. 어느 문서의 몇 번째 문장인지 함께 기억해서, 다른 문서로 바뀌면 풀린다.
   const [selected, setSelected] = useState<{
     checkId: string;
@@ -92,7 +98,8 @@ export function SentenceList() {
   }, [check, decisionsRaw]);
 
   const loaded = checkRaw !== NOT_LOADED && reviewRaw !== NOT_LOADED;
-  const failed = check !== null && failedCheckId === check.checkId;
+  const failed = check !== null && failure?.checkId === check.checkId;
+  const limitReached = failed && failure?.reason === "limit";
   const needsReview = loaded && check !== null && reviews === null && !failed;
 
   useEffect(() => {
@@ -111,10 +118,10 @@ export function SentenceList() {
         if (response.ok) {
           saveReview({ checkId, reviews: response.reviews });
         } else {
-          setFailedCheckId(checkId);
+          setFailure({ checkId, reason: response.reason });
         }
       })
-      .catch(() => setFailedCheckId(checkId))
+      .catch(() => setFailure({ checkId, reason: "failed" }))
       .finally(() => reviewsInFlight.delete(checkId));
   }, [needsReview, check, sentences]);
 
@@ -126,24 +133,26 @@ export function SentenceList() {
   }, [check, completionRaw]);
 
   // 표시된 문장을 어떻게 확인했는지 센다. 검사 전이면 null.
-  // '바꿈'은 제안 문장이 생기는 S5 전까지 항상 0이다.
   const tally = useMemo(() => {
     if (!reviews) return null;
     let flagged = 0;
+    let replaced = 0;
     let edited = 0;
     let kept = 0;
     reviews.forEach((review, index) => {
-      if (!review.unsupported) return;
+      if (!isFlagged(review)) return;
       flagged += 1;
       const decision = decisions[index];
+      if (decision?.action === "replaced") replaced += 1;
       if (decision?.action === "edited") edited += 1;
       if (decision?.action === "kept") kept += 1;
     });
-    return { flagged, replaced: 0, edited, kept };
+    return { flagged, replaced, edited, kept };
   }, [reviews, decisions]);
 
   const allConfirmed =
-    tally !== null && tally.edited + tally.kept === tally.flagged;
+    tally !== null &&
+    tally.replaced + tally.edited + tally.kept === tally.flagged;
   const checkId = check?.checkId ?? null;
   const completionLoaded = completionRaw !== NOT_LOADED;
   const hasCompletion = completion !== null;
@@ -192,16 +201,20 @@ export function SentenceList() {
     );
   }
 
-  const flaggedCount = reviews?.filter((r) => r.unsupported).length ?? 0;
+  const flaggedCount = reviews?.filter(isFlagged).length ?? 0;
   // 표시된 문장 중 어떻게 할지 고른 문장 수
   const confirmedCount =
-    reviews?.filter((r, index) => r.unsupported && decisions[index]).length ??
-    0;
+    reviews?.filter((r, index) => isFlagged(r) && decisions[index]).length ?? 0;
 
   // 고른 것을 브라우저에 저장한다. null이면 확인 전으로 되돌린다.
   function decide(index: number, decision: Decision | null) {
     if (!check) return;
-    const next = { ...decisions };
+    // 화면이 다시 그려지기 전에 연달아 눌러도 앞의 선택이 사라지지 않게,
+    // 저장된 최신 내용을 다시 읽어서 그 위에 더한다.
+    const stored = parseStoredDecisions(readDecisionsRaw());
+    const latest =
+      stored && stored.checkId === check.checkId ? stored.decisions : {};
+    const next = { ...latest };
     if (decision) next[index] = decision;
     else delete next[index];
     saveDecisions({ checkId: check.checkId, decisions: next });
@@ -230,14 +243,18 @@ export function SentenceList() {
     <div className="grid items-start gap-6 lg:grid-cols-2">
       <div className="flex flex-col gap-4">
         <div role="status" className="flex flex-col gap-2">
-          {failed ? (
+          {limitReached ? (
+            <p className="font-semibold text-red-600">
+              오늘은 {DAILY_REVIEW_LIMIT}번을 모두 썼어요. 내일 다시 써 주세요.
+            </p>
+          ) : failed ? (
             <>
               <p className="font-semibold text-red-600">
                 검사하지 못했어요. 잠시 뒤 다시 해 주세요.
               </p>
               <button
                 type="button"
-                onClick={() => setFailedCheckId(null)}
+                onClick={() => setFailure(null)}
                 className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white"
               >
                 다시 검사
@@ -279,14 +296,15 @@ export function SentenceList() {
 
         <ol className="flex flex-col gap-2">
           {sentences.map((sentence, index) => {
-            const unsupported = reviews?.[index]?.unsupported === true;
+            const review = reviews?.[index];
             const isSelected = selectedIndex === index;
             return (
               <li key={index}>
-                {unsupported ? (
+                {review && isFlagged(review) ? (
                   <FlaggedSentence
                     number={index + 1}
                     original={sentence}
+                    review={review}
                     isSelected={isSelected}
                     onSelect={() =>
                       setSelected({ checkId: check.checkId, index })

@@ -10,7 +10,12 @@ import {
   buildReviewUserMessage,
   type SentenceReview,
 } from "@/lib/check/review";
-import { DOCUMENT_MAX_LENGTH, SOURCE_MAX_LENGTH } from "@/lib/check/limits";
+import { isFlagged } from "@/lib/check/flags";
+import {
+  DAILY_REVIEW_LIMIT,
+  DOCUMENT_MAX_LENGTH,
+  SOURCE_MAX_LENGTH,
+} from "@/lib/check/limits";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -104,7 +109,32 @@ type ReviewRequest = {
 };
 
 export type ReviewResponse =
-  { ok: true; reviews: SentenceReview[] } | { ok: false };
+  | { ok: true; reviews: SentenceReview[] }
+  // limit: 오늘 횟수를 모두 썼다. failed: 그 밖의 이유로 검사하지 못했다.
+  | { ok: false; reason: "limit" | "failed" };
+
+// 이 브라우저 번호가 오늘 검사한 횟수. 세지 못했으면 null. (S10)
+async function countReviewsToday(visitorId: string): Promise<number | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("count_reviews_today", {
+    p_visitor_id: visitorId,
+  });
+  if (error || typeof data !== "number") {
+    console.error("오늘 검사 횟수를 세지 못함:", error?.code, error?.message);
+    return null;
+  }
+  return data;
+}
+
+// 오늘 남은 검사 횟수. 세지 못했으면 null. (S10, D14)
+export async function getRemainingReviews(
+  visitorId: string,
+): Promise<{ remaining: number | null }> {
+  if (!UUID.test(visitorId)) return { remaining: null };
+  const used = await countReviewsToday(visitorId);
+  if (used === null) return { remaining: null };
+  return { remaining: Math.max(0, DAILY_REVIEW_LIMIT - used) };
+}
 
 // 문장마다 바탕 자료에 근거가 있는지 Claude에게 묻는다. (S4)
 // 문서와 바탕 자료는 Claude에게 보내기만 하고 어디에도 저장하지 않는다. (D12)
@@ -122,10 +152,16 @@ export async function reviewSentences(
     typeof request.sourceText === "string" &&
     request.sourceText.trim() !== "" &&
     request.sourceText.length <= SOURCE_MAX_LENGTH;
-  if (!valid) return { ok: false };
+  if (!valid) return { ok: false, reason: "failed" };
+
+  // 하루 10번을 넘으면 검사하지 않는다. (S10, D14)
+  // 횟수를 세지 못하면 검사하지 않는다. 검사 한 번마다 AI 사용료가 들기 때문이다.
+  const used = await countReviewsToday(request.visitorId);
+  if (used === null) return { ok: false, reason: "failed" };
+  if (used >= DAILY_REVIEW_LIMIT) return { ok: false, reason: "limit" };
 
   const reviews = await askClaude(request.sentences, request.sourceText);
-  if (!reviews) return { ok: false };
+  if (!reviews) return { ok: false, reason: "failed" };
 
   // 내용 없이 숫자만 기록한다. 기록이 실패해도 검사 결과는 돌려준다. (D15)
   const supabase = await createClient();
@@ -134,7 +170,7 @@ export async function reviewSentences(
     check_id: request.checkId,
     event: "flagged",
     sentence_count: reviews.length,
-    flagged_count: reviews.filter((review) => review.unsupported).length,
+    flagged_count: reviews.filter(isFlagged).length,
   });
   if (error) {
     console.error("check_events 기록 실패:", error.code, error.message);
@@ -186,10 +222,20 @@ async function askClaude(
         return null;
       }
       const quote = result.nearest_quote.trim();
+      const suggestion = result.suggestion.trim();
       reviews.push({
         unsupported: result.unsupported,
+        awkward: result.awkward,
+        abstract: result.abstract,
         // 바탕 자료에 실제로 있는 글일 때만 쓴다.
         nearest: quote !== "" && sourceText.includes(quote) ? quote : null,
+        // 제안은 '어색함'이나 '추상적' 문장에만 쓴다. 원래 문장과 같으면 제안이 아니다.
+        suggestion:
+          (result.awkward || result.abstract) &&
+          suggestion !== "" &&
+          suggestion !== sentences[number - 1]
+            ? suggestion
+            : null,
       });
     }
     return reviews;

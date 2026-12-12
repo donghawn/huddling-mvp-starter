@@ -33,7 +33,9 @@ export function buildFinalDocument(
     for (const sentence of splitLineIntoSentences(rawLine)) {
       const decision = decisions[index];
       index += 1;
-      const text = decision?.action === "edited" ? decision.text : sentence;
+      // 고쳤거나 제안으로 바꾼 문장은 바뀐 글을, 나머지는 원래 문장을 쓴다.
+      const text =
+        decision && decision.action !== "kept" ? decision.text : sentence;
       if (text !== "") kept.push(text); // 빈 글자는 지운 문장이다.
     }
     // 문장을 모두 지운 줄은 줄째로 뺀다.
