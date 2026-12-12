@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { recordCompleted, reviewSentences } from "@/app/actions";
+import {
+  buildHandoffText,
+  completionSummary,
+} from "@/lib/check/final-document";
 import { splitSentences } from "@/lib/check/sentences";
 import {
   type Decision,
@@ -21,6 +25,7 @@ import {
   saveReview,
   subscribeToStorage,
 } from "@/lib/check/storage";
+import { Handoff } from "./handoff";
 import { FlaggedSentence } from "./flagged-sentence";
 import { SourcePanel, type SourceFocus } from "./source-panel";
 
@@ -202,6 +207,12 @@ export function SentenceList() {
     saveDecisions({ checkId: check.checkId, decisions: next });
   }
 
+  // 팀장에게 넘길 글. 확인을 마쳤을 때만 만든다.
+  const copyText =
+    completion && allConfirmed
+      ? buildHandoffText(check.documentText, decisions, completion)
+      : null;
+
   const selectedIndex =
     selected && selected.checkId === check.checkId ? selected.index : null;
   const selectedReview =
@@ -255,13 +266,7 @@ export function SentenceList() {
           {completion && allConfirmed && (
             <div className="rounded border border-green-600 bg-green-600/10 p-3">
               <p className="font-semibold text-green-700">확인 완료</p>
-              <p className="text-sm">
-                {new Date(completion.completedAt).toLocaleDateString("ko-KR")}{" "}
-                확인 · 표시된 문장 {completion.flaggedCount.toLocaleString()}개
-                (바꿈 {completion.replacedCount.toLocaleString()}개, 고침{" "}
-                {completion.editedCount.toLocaleString()}개, 그대로 둠{" "}
-                {completion.keptCount.toLocaleString()}개)
-              </p>
+              <p className="text-sm">{completionSummary(completion)}</p>
             </div>
           )}
           {reviews !== null && (
@@ -301,6 +306,8 @@ export function SentenceList() {
             );
           })}
         </ol>
+
+        <Handoff copyText={copyText} />
 
         <Link href="/" className="self-start text-blue-600 underline">
           다른 문서 올리기
