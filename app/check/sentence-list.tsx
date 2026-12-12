@@ -13,6 +13,7 @@ import {
   saveReview,
   subscribeToStorage,
 } from "@/lib/check/storage";
+import { SourcePanel, type SourceFocus } from "./source-panel";
 
 // 브라우저 저장소는 서버에서 읽을 수 없다.
 // 그래서 서버에서는 "아직 모름"으로 두고, 브라우저에서 진짜 값을 읽는다.
@@ -36,6 +37,11 @@ export function SentenceList() {
   );
   // 검사에 실패한 문서 번호. '다시 검사'를 누르면 비운다.
   const [failedCheckId, setFailedCheckId] = useState<string | null>(null);
+  // 누른 문장. 어느 문서의 몇 번째 문장인지 함께 기억해서, 다른 문서로 바뀌면 풀린다.
+  const [selected, setSelected] = useState<{
+    checkId: string;
+    index: number;
+  } | null>(null);
 
   const check = useMemo(
     () => (checkRaw === NOT_LOADED ? null : parseStoredCheck(checkRaw)),
@@ -98,72 +104,107 @@ export function SentenceList() {
 
   const flaggedCount = reviews?.filter((r) => r.unsupported).length ?? 0;
 
+  const selectedIndex =
+    selected && selected.checkId === check.checkId ? selected.index : null;
+  const selectedReview =
+    selectedIndex === null ? undefined : reviews?.[selectedIndex];
+  const focus: SourceFocus | null =
+    selectedIndex === null || !selectedReview
+      ? null
+      : {
+          sentenceNumber: selectedIndex + 1,
+          unsupported: selectedReview.unsupported,
+          nearest: selectedReview.nearest,
+        };
+
   return (
-    <div className="flex flex-col gap-4">
-      <div role="status" className="flex flex-col gap-2">
-        {failed ? (
-          <>
-            <p className="font-semibold text-red-600">
-              검사하지 못했어요. 잠시 뒤 다시 해 주세요.
+    <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="flex flex-col gap-4">
+        <div role="status" className="flex flex-col gap-2">
+          {failed ? (
+            <>
+              <p className="font-semibold text-red-600">
+                검사하지 못했어요. 잠시 뒤 다시 해 주세요.
+              </p>
+              <button
+                type="button"
+                onClick={() => setFailedCheckId(null)}
+                className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white"
+              >
+                다시 검사
+              </button>
+            </>
+          ) : reviews === null ? (
+            <p className="font-semibold">
+              검사하는 중… 문장 {sentences.length.toLocaleString()}개를 바탕
+              자료와 맞춰 보고 있어요. 1분쯤 걸릴 수 있어요.
             </p>
-            <button
-              type="button"
-              onClick={() => setFailedCheckId(null)}
-              className="self-start rounded bg-blue-600 px-4 py-2 font-medium text-white"
-            >
-              다시 검사
-            </button>
-          </>
-        ) : reviews === null ? (
-          <p className="font-semibold">
-            검사하는 중… 문장 {sentences.length.toLocaleString()}개를 바탕
-            자료와 맞춰 보고 있어요. 1분쯤 걸릴 수 있어요.
-          </p>
-        ) : flaggedCount > 0 ? (
-          <p className="font-semibold">
-            표시된 문장 {flaggedCount.toLocaleString()}개 (전체{" "}
-            {sentences.length.toLocaleString()}개 중)
-          </p>
-        ) : (
-          <p className="font-semibold">표시된 문장이 없어요.</p>
-        )}
-        {reviews !== null && (
-          <p className="text-sm text-neutral-500">
-            문서에 있는 문장만 검사해요. 바탕 자료에는 있는데 문서에서 빠진
-            내용은 검사하지 않아요.
-          </p>
-        )}
-      </div>
+          ) : flaggedCount > 0 ? (
+            <p className="font-semibold">
+              표시된 문장 {flaggedCount.toLocaleString()}개 (전체{" "}
+              {sentences.length.toLocaleString()}개 중)
+            </p>
+          ) : (
+            <p className="font-semibold">표시된 문장이 없어요.</p>
+          )}
+          {reviews !== null && (
+            <p className="text-sm text-neutral-500">
+              문서에 있는 문장만 검사해요. 바탕 자료에는 있는데 문서에서 빠진
+              내용은 검사하지 않아요.
+            </p>
+          )}
+        </div>
 
-      <ol className="flex flex-col gap-2">
-        {sentences.map((sentence, index) => {
-          const unsupported = reviews?.[index]?.unsupported === true;
-          return (
-            <li
-              key={index}
-              className={`flex gap-3 rounded border p-3 ${
-                unsupported
-                  ? "border-amber-500 bg-amber-500/10"
-                  : "border-neutral-300"
-              }`}
-            >
-              <span className="w-8 shrink-0 text-right text-neutral-500">
-                {index + 1}
-              </span>
-              <span className="flex-1">{sentence}</span>
-              {unsupported && (
-                <span className="shrink-0 self-start rounded bg-amber-500 px-2 py-0.5 text-sm font-semibold text-black">
-                  근거 없음
+        <ol className="flex flex-col gap-2">
+          {sentences.map((sentence, index) => {
+            const unsupported = reviews?.[index]?.unsupported === true;
+            const isSelected = selectedIndex === index;
+            const content = (
+              <>
+                <span className="w-8 shrink-0 text-right text-neutral-500">
+                  {index + 1}
                 </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                <span className="flex-1">{sentence}</span>
+                {unsupported && (
+                  <span className="shrink-0 self-start rounded bg-amber-500 px-2 py-0.5 text-sm font-semibold text-black">
+                    근거 없음
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <li key={index}>
+                {unsupported ? (
+                  // 표시된 문장만 누를 수 있다. 누르면 바탕 자료의 해당 부분이 보인다.
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() =>
+                      setSelected({ checkId: check.checkId, index })
+                    }
+                    className={`flex w-full cursor-pointer gap-3 rounded border bg-amber-500/10 p-3 text-left ${
+                      isSelected
+                        ? "border-amber-600 ring-2 ring-amber-500"
+                        : "border-amber-500"
+                    }`}
+                  >
+                    {content}
+                  </button>
+                ) : (
+                  <div className="flex gap-3 rounded border border-neutral-300 p-3">
+                    {content}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
 
-      <Link href="/" className="self-start text-blue-600 underline">
-        다른 문서 올리기
-      </Link>
+        <Link href="/" className="self-start text-blue-600 underline">
+          다른 문서 올리기
+        </Link>
+      </div>
+      <SourcePanel sourceText={check.sourceText} focus={focus} />
     </div>
   );
 }
