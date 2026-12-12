@@ -60,7 +60,10 @@ export function SourcePanel(props: {
         ) : (
           <>
             {sourceText.slice(0, start)}
-            <mark ref={markRef} className="rounded bg-amber-300 px-0.5 text-black">
+            <mark
+              ref={markRef}
+              className="rounded bg-amber-300 px-0.5 text-black"
+            >
               {found}
             </mark>
             {sourceText.slice(start + found.length)}
