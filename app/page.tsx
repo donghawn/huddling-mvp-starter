@@ -1,9 +1,18 @@
+import { UploadForm } from "./upload-form";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <h1 className="text-center text-3xl font-semibold tracking-tight">
-        나만의 MVP, 여기서 시작해요
-      </h1>
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6">
+      <header className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          AI가 쓴 문서 확인
+        </h1>
+        <p className="text-neutral-500">
+          문서와 바탕 자료를 붙여 넣고 올려요. 올린 내용은 내 브라우저에만
+          저장돼요.
+        </p>
+      </header>
+      <UploadForm />
     </main>
   );
 }
