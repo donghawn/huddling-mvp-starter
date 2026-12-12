@@ -85,6 +85,20 @@ export function clearCompletion() {
   listeners.forEach((listener) => listener());
 }
 
+// 올린 문서와 바탕 자료, 검사 결과, 고른 내용을 이 브라우저에서 모두 지운다. (S9, D12)
+// 이름 없는 번호는 하루 횟수를 세는 데 쓰이므로 남긴다.
+export function clearAllCheckData() {
+  for (const key of [
+    CURRENT_CHECK_KEY,
+    REVIEW_RESULT_KEY,
+    DECISIONS_KEY,
+    COMPLETION_KEY,
+  ]) {
+    window.localStorage.removeItem(key);
+  }
+  listeners.forEach((listener) => listener());
+}
+
 // 저장된 글자 그대로 돌려준다. 없으면 null.
 export function readCurrentCheckRaw(): string | null {
   return window.localStorage.getItem(CURRENT_CHECK_KEY);
