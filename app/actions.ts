@@ -1,6 +1,16 @@
 "use server";
 
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { createClient } from "@/lib/supabase/server";
+import {
+  REVIEW_MODEL,
+  REVIEW_SYSTEM_PROMPT,
+  ReviewOutputSchema,
+  buildReviewUserMessage,
+  type SentenceReview,
+} from "@/lib/check/review";
+import { DOCUMENT_MAX_LENGTH, SOURCE_MAX_LENGTH } from "@/lib/check/limits";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -37,4 +47,113 @@ export async function recordUploaded(
     return { ok: false };
   }
   return { ok: true };
+}
+
+type ReviewRequest = {
+  visitorId: string;
+  checkId: string;
+  sentences: string[];
+  sourceText: string;
+};
+
+export type ReviewResponse =
+  | { ok: true; reviews: SentenceReview[] }
+  | { ok: false };
+
+// 문장마다 바탕 자료에 근거가 있는지 Claude에게 묻는다. (S4)
+// 문서와 바탕 자료는 Claude에게 보내기만 하고 어디에도 저장하지 않는다. (D12)
+export async function reviewSentences(
+  request: ReviewRequest,
+): Promise<ReviewResponse> {
+  // 화면 밖에서도 직접 부를 수 있어서, 화면과 같은 제한을 서버에서 다시 확인한다. (D3)
+  const valid =
+    UUID.test(request.visitorId) &&
+    UUID.test(request.checkId) &&
+    Array.isArray(request.sentences) &&
+    request.sentences.length >= 1 &&
+    request.sentences.every((s) => typeof s === "string" && s !== "") &&
+    request.sentences.join("\n").length <= DOCUMENT_MAX_LENGTH &&
+    typeof request.sourceText === "string" &&
+    request.sourceText.trim() !== "" &&
+    request.sourceText.length <= SOURCE_MAX_LENGTH;
+  if (!valid) return { ok: false };
+
+  const reviews = await askClaude(request.sentences, request.sourceText);
+  if (!reviews) return { ok: false };
+
+  // 내용 없이 숫자만 기록한다. 기록이 실패해도 검사 결과는 돌려준다. (D15)
+  const supabase = await createClient();
+  const { error } = await supabase.from("check_events").insert({
+    visitor_id: request.visitorId,
+    check_id: request.checkId,
+    event: "flagged",
+    sentence_count: reviews.length,
+    flagged_count: reviews.filter((review) => review.unsupported).length,
+  });
+  if (error) {
+    console.error("check_events 기록 실패:", error.code, error.message);
+  }
+
+  return { ok: true, reviews };
+}
+
+// Claude의 답을 문장 순서대로 정리해 돌려준다. 믿을 수 없는 답이면 null.
+async function askClaude(
+  sentences: string[],
+  sourceText: string,
+): Promise<SentenceReview[] | null> {
+  // 키는 서버의 환경 변수 ANTHROPIC_API_KEY에서 읽는다. 브라우저로 나가지 않는다.
+  const client = new Anthropic();
+
+  try {
+    const message = await client.beta.messages.parse({
+      model: REVIEW_MODEL,
+      max_tokens: 16000,
+      // Claude가 안전상의 이유로 답을 거절하면 다른 Claude 모델이 이어서 답한다.
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system: REVIEW_SYSTEM_PROMPT,
+      messages: [
+        { role: "user", content: buildReviewUserMessage(sentences, sourceText) },
+      ],
+      output_config: { format: betaZodOutputFormat(ReviewOutputSchema) },
+    });
+
+    if (message.stop_reason !== "end_turn" || !message.parsed_output) {
+      console.error("문장 검사가 끝까지 되지 않음:", message.stop_reason);
+      return null;
+    }
+
+    // 모든 문장에 답이 정확히 하나씩 있어야 한다.
+    // 하나라도 빠지면 "검사하지 않은 문장"이 표시 없이 지나가므로 실패로 본다.
+    const byNumber = new Map(
+      message.parsed_output.results.map((result) => [result.number, result]),
+    );
+    const reviews: SentenceReview[] = [];
+    for (let number = 1; number <= sentences.length; number++) {
+      const result = byNumber.get(number);
+      if (!result) {
+        console.error("문장 검사 결과에 빠진 문장이 있음:", number);
+        return null;
+      }
+      const quote = result.nearest_quote.trim();
+      reviews.push({
+        unsupported: result.unsupported,
+        // 바탕 자료에 실제로 있는 글일 때만 쓴다.
+        nearest: quote !== "" && sourceText.includes(quote) ? quote : null,
+      });
+    }
+    return reviews;
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) {
+      console.error("Claude 키가 올바르지 않음. ANTHROPIC_API_KEY를 확인.");
+    } else if (error instanceof Anthropic.RateLimitError) {
+      console.error("Claude 사용 한도에 걸림. 잠시 뒤 다시 시도.");
+    } else if (error instanceof Anthropic.APIError) {
+      console.error("Claude 요청 실패:", error.status, error.message);
+    } else {
+      console.error("문장 검사 중 알 수 없는 오류:", error);
+    }
+    return null;
+  }
 }

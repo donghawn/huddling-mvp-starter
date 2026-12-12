@@ -4,12 +4,8 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { recordUploaded } from "@/app/actions";
 import { splitSentences } from "@/lib/check/sentences";
-import {
-  DOCUMENT_MAX_LENGTH,
-  SOURCE_MAX_LENGTH,
-  getVisitorId,
-  saveCurrentCheck,
-} from "@/lib/check/storage";
+import { DOCUMENT_MAX_LENGTH, SOURCE_MAX_LENGTH } from "@/lib/check/limits";
+import { getVisitorId, saveCurrentCheck } from "@/lib/check/storage";
 
 // 버튼을 누를 수 없는 이유를 돌려준다. 누를 수 있으면 null.
 function getBlockReason(documentText: string, sourceText: string) {
@@ -95,6 +91,10 @@ export function UploadForm() {
             {blockReason}
           </p>
         )}
+        <p className="text-sm text-neutral-500">
+          검사를 위해 내용이 AI 서비스(Anthropic)로 전송돼요. 회사 규정을
+          확인하고 올려 주세요.
+        </p>
       </div>
     </div>
   );
