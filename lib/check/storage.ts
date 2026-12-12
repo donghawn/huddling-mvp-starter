@@ -1,11 +1,10 @@
-// 올린 문서와 바탕 자료를 "내 브라우저에만" 두는 곳 (decisions.md D12)
+// 올린 문서와 바탕 자료, 검사 결과를 "내 브라우저에만" 두는 곳 (decisions.md D12)
 // 서버나 DB로는 보내지 않는다.
 
-// 올릴 수 있는 글자 수 (decisions.md D3)
-export const DOCUMENT_MAX_LENGTH = 5000;
-export const SOURCE_MAX_LENGTH = 30000;
+import type { SentenceReview } from "./review";
 
 const CURRENT_CHECK_KEY = "doc-check:current";
+const REVIEW_RESULT_KEY = "doc-check:review";
 const VISITOR_ID_KEY = "doc-check:visitor-id";
 
 export type StoredCheck = {
@@ -15,13 +14,46 @@ export type StoredCheck = {
   uploadedAt: string;
 };
 
+export type StoredReview = {
+  // 어느 문서의 검사 결과인지
+  checkId: string;
+  // 문장 순서대로의 결과
+  reviews: SentenceReview[];
+};
+
+// 저장한 내용이 바뀌면 화면에 알려 준다.
+// (브라우저의 storage 이벤트는 다른 탭에서 바뀔 때만 오기 때문에 직접 알린다.)
+const listeners = new Set<() => void>();
+
+export function subscribeToStorage(onChange: () => void) {
+  listeners.add(onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function write(key: string, value: unknown) {
+  window.localStorage.setItem(key, JSON.stringify(value));
+  listeners.forEach((listener) => listener());
+}
+
 export function saveCurrentCheck(check: StoredCheck) {
-  window.localStorage.setItem(CURRENT_CHECK_KEY, JSON.stringify(check));
+  write(CURRENT_CHECK_KEY, check);
+}
+
+export function saveReview(review: StoredReview) {
+  write(REVIEW_RESULT_KEY, review);
 }
 
 // 저장된 글자 그대로 돌려준다. 없으면 null.
 export function readCurrentCheckRaw(): string | null {
   return window.localStorage.getItem(CURRENT_CHECK_KEY);
+}
+
+export function readReviewRaw(): string | null {
+  return window.localStorage.getItem(REVIEW_RESULT_KEY);
 }
 
 export function parseStoredCheck(raw: string | null): StoredCheck | null {
@@ -38,6 +70,27 @@ export function parseStoredCheck(raw: string | null): StoredCheck | null {
     }
   } catch {
     // 저장된 내용이 깨져 있으면 올린 것이 없는 것으로 본다.
+  }
+  return null;
+}
+
+export function parseStoredReview(raw: string | null): StoredReview | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<StoredReview>;
+    if (
+      typeof value.checkId === "string" &&
+      Array.isArray(value.reviews) &&
+      value.reviews.every(
+        (review) =>
+          typeof review?.unsupported === "boolean" &&
+          (review.nearest === null || typeof review.nearest === "string"),
+      )
+    ) {
+      return value as StoredReview;
+    }
+  } catch {
+    // 깨져 있으면 검사한 적이 없는 것으로 본다.
   }
   return null;
 }
