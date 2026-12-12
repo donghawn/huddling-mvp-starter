@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { flagLabels, type SentenceReview } from "@/lib/check/flags";
 import type { Decision } from "@/lib/check/storage";
 
 // 표시된 문장 한 줄. 누르면 바탕 자료가 보이고(S6), 어떻게 할지 고를 수 있다(S7).
@@ -8,6 +9,8 @@ import type { Decision } from "@/lib/check/storage";
 export function FlaggedSentence(props: {
   number: number;
   original: string;
+  // 이 문장의 검사 결과 (표시 종류와 제안)
+  review: SentenceReview;
   isSelected: boolean;
   onSelect: () => void;
   // 아직 고르지 않았으면 null
@@ -15,12 +18,17 @@ export function FlaggedSentence(props: {
   // null을 넘기면 확인 전으로 되돌린다.
   onDecide: (decision: Decision | null) => void;
 }) {
-  const { number, original, isSelected, onSelect, decision, onDecide } = props;
+  const { number, original, review, isSelected, onSelect, decision, onDecide } =
+    props;
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(original);
 
-  const editedText = decision?.action === "edited" ? decision.text : null;
-  const isDeleted = editedText === "";
+  // 고쳤거나 제안으로 바꾼 뒤의 문장. 그대로 뒀거나 아직 고르지 않았으면 null.
+  const changedText =
+    decision && decision.action !== "kept" ? decision.text : null;
+  const isDeleted = changedText === "";
+  // '어색함'과 '추상적' 문장에만 제안을 보여 준다. (S5)
+  const wantsSuggestion = review.awkward || review.abstract;
 
   function startEditing() {
     onSelect(); // 고치는 동안 바탕 자료의 해당 부분이 보이게 한다.
@@ -55,21 +63,43 @@ export function FlaggedSentence(props: {
           {number}
         </span>
         <span className="flex flex-1 flex-col gap-1">
-          {editedText === null ? (
+          {changedText === null ? (
             <span>{original}</span>
           ) : (
             <>
-              <span>{isDeleted ? "(지운 문장)" : editedText}</span>
+              <span>{isDeleted ? "(지운 문장)" : changedText}</span>
               <span className="text-sm text-neutral-500 line-through">
                 {original}
               </span>
             </>
           )}
         </span>
-        <span className="shrink-0 self-start rounded bg-amber-500 px-2 py-0.5 text-sm font-semibold text-black">
-          근거 없음
+        <span className="flex shrink-0 flex-col items-end gap-1 self-start">
+          {flagLabels(review).map((label) => (
+            <span
+              key={label}
+              className="rounded bg-amber-500 px-2 py-0.5 text-sm font-semibold text-black"
+            >
+              {label}
+            </span>
+          ))}
         </span>
       </button>
+
+      {wantsSuggestion && !decision && !isEditing && (
+        <p className="pl-11 text-sm">
+          {review.suggestion ? (
+            <>
+              <span className="font-semibold">제안: </span>
+              {review.suggestion}
+            </>
+          ) : (
+            <span className="text-neutral-500">
+              제안할 내용이 바탕 자료에 없어요.
+            </span>
+          )}
+        </p>
+      )}
 
       {isEditing ? (
         <div className="flex flex-col gap-2 pl-11">
@@ -109,9 +139,11 @@ export function FlaggedSentence(props: {
             확인함 ·{" "}
             {decision.action === "kept"
               ? "그대로 둠"
-              : isDeleted
-                ? "직접 고침(지움)"
-                : "직접 고침"}
+              : decision.action === "replaced"
+                ? "제안으로 바꿈"
+                : isDeleted
+                  ? "직접 고침(지움)"
+                  : "직접 고침"}
           </span>
           <button
             type="button"
@@ -122,7 +154,18 @@ export function FlaggedSentence(props: {
           </button>
         </div>
       ) : (
-        <div className="flex gap-2 pl-11">
+        <div className="flex flex-wrap gap-2 pl-11">
+          {review.suggestion && (
+            <button
+              type="button"
+              onClick={() =>
+                onDecide({ action: "replaced", text: review.suggestion ?? "" })
+              }
+              className="rounded border border-neutral-400 px-3 py-1 text-sm"
+            >
+              제안으로 바꾸기
+            </button>
+          )}
           <button
             type="button"
             onClick={startEditing}

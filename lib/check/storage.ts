@@ -1,7 +1,7 @@
 // 올린 문서와 바탕 자료, 검사 결과를 "내 브라우저에만" 두는 곳 (decisions.md D12)
 // 서버나 DB로는 보내지 않는다.
 
-import type { SentenceReview } from "./review";
+import type { SentenceReview } from "./flags";
 
 const CURRENT_CHECK_KEY = "doc-check:current";
 const REVIEW_RESULT_KEY = "doc-check:review";
@@ -26,7 +26,11 @@ export type StoredReview = {
 // 표시된 문장을 어떻게 하기로 했는지 (decisions.md D8)
 // - kept: 그대로 둔다
 // - edited: 직접 고쳤다. text가 빈 글자면 문장을 지운 것이다.
-export type Decision = { action: "kept" } | { action: "edited"; text: string };
+// - replaced: 제안으로 바꿨다. text는 바꾼 뒤의 문장이다.
+export type Decision =
+  | { action: "kept" }
+  | { action: "edited"; text: string }
+  | { action: "replaced"; text: string };
 
 export type StoredDecisions = {
   // 어느 문서에 대한 것인지
@@ -137,18 +141,27 @@ export function parseStoredCheck(raw: string | null): StoredCheck | null {
 export function parseStoredReview(raw: string | null): StoredReview | null {
   if (!raw) return null;
   try {
-    const value = JSON.parse(raw) as Partial<StoredReview>;
-    if (
-      typeof value.checkId === "string" &&
-      Array.isArray(value.reviews) &&
-      value.reviews.every(
-        (review) =>
-          typeof review?.unsupported === "boolean" &&
-          (review.nearest === null || typeof review.nearest === "string"),
-      )
-    ) {
-      return value as StoredReview;
+    const value = JSON.parse(raw) as {
+      checkId?: unknown;
+      reviews?: unknown;
+    };
+    if (typeof value.checkId !== "string" || !Array.isArray(value.reviews)) {
+      return null;
     }
+    const reviews: SentenceReview[] = [];
+    for (const item of value.reviews as Partial<SentenceReview>[]) {
+      if (typeof item?.unsupported !== "boolean") return null;
+      reviews.push({
+        unsupported: item.unsupported,
+        // S5 전에 저장된 결과에는 아래 값이 없다. 없으면 표시가 없는 것으로 본다.
+        awkward: item.awkward === true,
+        abstract: item.abstract === true,
+        nearest: typeof item.nearest === "string" ? item.nearest : null,
+        suggestion:
+          typeof item.suggestion === "string" ? item.suggestion : null,
+      });
+    }
+    return { checkId: value.checkId, reviews };
   } catch {
     // 깨져 있으면 검사한 적이 없는 것으로 본다.
   }
@@ -160,7 +173,8 @@ function isDecision(value: unknown): value is Decision {
   const decision = value as { action?: unknown; text?: unknown };
   return (
     decision.action === "kept" ||
-    (decision.action === "edited" && typeof decision.text === "string")
+    ((decision.action === "edited" || decision.action === "replaced") &&
+      typeof decision.text === "string")
   );
 }
 
