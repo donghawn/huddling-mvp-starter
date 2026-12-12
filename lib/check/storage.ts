@@ -5,6 +5,7 @@ import type { SentenceReview } from "./review";
 
 const CURRENT_CHECK_KEY = "doc-check:current";
 const REVIEW_RESULT_KEY = "doc-check:review";
+const DECISIONS_KEY = "doc-check:decisions";
 const VISITOR_ID_KEY = "doc-check:visitor-id";
 
 export type StoredCheck = {
@@ -19,6 +20,18 @@ export type StoredReview = {
   checkId: string;
   // 문장 순서대로의 결과
   reviews: SentenceReview[];
+};
+
+// 표시된 문장을 어떻게 하기로 했는지 (decisions.md D8)
+// - kept: 그대로 둔다
+// - edited: 직접 고쳤다. text가 빈 글자면 문장을 지운 것이다.
+export type Decision = { action: "kept" } | { action: "edited"; text: string };
+
+export type StoredDecisions = {
+  // 어느 문서에 대한 것인지
+  checkId: string;
+  // 문장 순서(0부터) → 고른 것. 아직 고르지 않은 문장은 들어 있지 않다.
+  decisions: Record<string, Decision>;
 };
 
 // 저장한 내용이 바뀌면 화면에 알려 준다.
@@ -47,6 +60,10 @@ export function saveReview(review: StoredReview) {
   write(REVIEW_RESULT_KEY, review);
 }
 
+export function saveDecisions(decisions: StoredDecisions) {
+  write(DECISIONS_KEY, decisions);
+}
+
 // 저장된 글자 그대로 돌려준다. 없으면 null.
 export function readCurrentCheckRaw(): string | null {
   return window.localStorage.getItem(CURRENT_CHECK_KEY);
@@ -54,6 +71,10 @@ export function readCurrentCheckRaw(): string | null {
 
 export function readReviewRaw(): string | null {
   return window.localStorage.getItem(REVIEW_RESULT_KEY);
+}
+
+export function readDecisionsRaw(): string | null {
+  return window.localStorage.getItem(DECISIONS_KEY);
 }
 
 export function parseStoredCheck(raw: string | null): StoredCheck | null {
@@ -91,6 +112,35 @@ export function parseStoredReview(raw: string | null): StoredReview | null {
     }
   } catch {
     // 깨져 있으면 검사한 적이 없는 것으로 본다.
+  }
+  return null;
+}
+
+function isDecision(value: unknown): value is Decision {
+  if (typeof value !== "object" || value === null) return false;
+  const decision = value as { action?: unknown; text?: unknown };
+  return (
+    decision.action === "kept" ||
+    (decision.action === "edited" && typeof decision.text === "string")
+  );
+}
+
+export function parseStoredDecisions(
+  raw: string | null,
+): StoredDecisions | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as Partial<StoredDecisions>;
+    if (
+      typeof value.checkId === "string" &&
+      typeof value.decisions === "object" &&
+      value.decisions !== null &&
+      Object.values(value.decisions).every(isDecision)
+    ) {
+      return value as StoredDecisions;
+    }
+  } catch {
+    // 깨져 있으면 아직 아무것도 고르지 않은 것으로 본다.
   }
   return null;
 }

@@ -5,14 +5,19 @@ import Link from "next/link";
 import { reviewSentences } from "@/app/actions";
 import { splitSentences } from "@/lib/check/sentences";
 import {
+  type Decision,
   getVisitorId,
   parseStoredCheck,
+  parseStoredDecisions,
   parseStoredReview,
   readCurrentCheckRaw,
+  readDecisionsRaw,
   readReviewRaw,
+  saveDecisions,
   saveReview,
   subscribeToStorage,
 } from "@/lib/check/storage";
+import { FlaggedSentence } from "./flagged-sentence";
 import { SourcePanel, type SourceFocus } from "./source-panel";
 
 // 브라우저 저장소는 서버에서 읽을 수 없다.
@@ -33,6 +38,11 @@ export function SentenceList() {
   const reviewRaw = useSyncExternalStore(
     subscribeToStorage,
     readReviewRaw,
+    getNotLoaded,
+  );
+  const decisionsRaw = useSyncExternalStore(
+    subscribeToStorage,
+    readDecisionsRaw,
     getNotLoaded,
   );
   // 검사에 실패한 문서 번호. '다시 검사'를 누르면 비운다.
@@ -59,6 +69,13 @@ export function SentenceList() {
     if (stored.reviews.length !== sentences.length) return null;
     return stored.reviews;
   }, [check, reviewRaw, sentences]);
+
+  // 이 문서에서 고른 것만 쓴다.
+  const decisions = useMemo<Record<string, Decision>>(() => {
+    if (!check || decisionsRaw === NOT_LOADED) return {};
+    const stored = parseStoredDecisions(decisionsRaw);
+    return stored && stored.checkId === check.checkId ? stored.decisions : {};
+  }, [check, decisionsRaw]);
 
   const loaded = checkRaw !== NOT_LOADED && reviewRaw !== NOT_LOADED;
   const failed = check !== null && failedCheckId === check.checkId;
@@ -103,6 +120,19 @@ export function SentenceList() {
   }
 
   const flaggedCount = reviews?.filter((r) => r.unsupported).length ?? 0;
+  // 표시된 문장 중 어떻게 할지 고른 문장 수
+  const confirmedCount =
+    reviews?.filter((r, index) => r.unsupported && decisions[index]).length ??
+    0;
+
+  // 고른 것을 브라우저에 저장한다. null이면 확인 전으로 되돌린다.
+  function decide(index: number, decision: Decision | null) {
+    if (!check) return;
+    const next = { ...decisions };
+    if (decision) next[index] = decision;
+    else delete next[index];
+    saveDecisions({ checkId: check.checkId, decisions: next });
+  }
 
   const selectedIndex =
     selected && selected.checkId === check.checkId ? selected.index : null;
@@ -141,8 +171,9 @@ export function SentenceList() {
             </p>
           ) : flaggedCount > 0 ? (
             <p className="font-semibold">
-              표시된 문장 {flaggedCount.toLocaleString()}개 (전체{" "}
-              {sentences.length.toLocaleString()}개 중)
+              표시된 문장 {flaggedCount.toLocaleString()}개 중{" "}
+              {confirmedCount.toLocaleString()}개 확인 (전체 문장{" "}
+              {sentences.length.toLocaleString()}개)
             </p>
           ) : (
             <p className="font-semibold">표시된 문장이 없어요.</p>
@@ -159,40 +190,25 @@ export function SentenceList() {
           {sentences.map((sentence, index) => {
             const unsupported = reviews?.[index]?.unsupported === true;
             const isSelected = selectedIndex === index;
-            const content = (
-              <>
-                <span className="w-8 shrink-0 text-right text-neutral-500">
-                  {index + 1}
-                </span>
-                <span className="flex-1">{sentence}</span>
-                {unsupported && (
-                  <span className="shrink-0 self-start rounded bg-amber-500 px-2 py-0.5 text-sm font-semibold text-black">
-                    근거 없음
-                  </span>
-                )}
-              </>
-            );
             return (
               <li key={index}>
                 {unsupported ? (
-                  // 표시된 문장만 누를 수 있다. 누르면 바탕 자료의 해당 부분이 보인다.
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
+                  <FlaggedSentence
+                    number={index + 1}
+                    original={sentence}
+                    isSelected={isSelected}
+                    onSelect={() =>
                       setSelected({ checkId: check.checkId, index })
                     }
-                    className={`flex w-full cursor-pointer gap-3 rounded border bg-amber-500/10 p-3 text-left ${
-                      isSelected
-                        ? "border-amber-600 ring-2 ring-amber-500"
-                        : "border-amber-500"
-                    }`}
-                  >
-                    {content}
-                  </button>
+                    decision={decisions[index] ?? null}
+                    onDecide={(decision) => decide(index, decision)}
+                  />
                 ) : (
                   <div className="flex gap-3 rounded border border-neutral-300 p-3">
-                    {content}
+                    <span className="w-8 shrink-0 text-right text-neutral-500">
+                      {index + 1}
+                    </span>
+                    <span className="flex-1">{sentence}</span>
                   </div>
                 )}
               </li>
