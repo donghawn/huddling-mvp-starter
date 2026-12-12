@@ -49,6 +49,53 @@ export async function recordUploaded(
   return { ok: true };
 }
 
+type CompletedRecord = {
+  visitorId: string;
+  checkId: string;
+  flaggedCount: number;
+  replacedCount: number;
+  editedCount: number;
+  keptCount: number;
+};
+
+// "표시된 문장을 모두 확인했다"는 기록 한 줄을 DB에 넣는다. (S8)
+// 받는 것은 번호와 개수뿐이다. 문장 내용은 받지 않는다. (D12, D15)
+export async function recordCompleted(
+  record: CompletedRecord,
+): Promise<{ ok: boolean }> {
+  const counts = [
+    record.flaggedCount,
+    record.replacedCount,
+    record.editedCount,
+    record.keptCount,
+  ];
+  const valid =
+    UUID.test(record.visitorId) &&
+    UUID.test(record.checkId) &&
+    counts.every((n) => Number.isInteger(n) && n >= 0 && n <= 10000) &&
+    // 표시된 문장은 바꿈·고침·그대로 둠 중 정확히 하나로 확인된다.
+    record.replacedCount + record.editedCount + record.keptCount ===
+      record.flaggedCount;
+  if (!valid) return { ok: false };
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("check_events").insert({
+    visitor_id: record.visitorId,
+    check_id: record.checkId,
+    event: "completed",
+    flagged_count: record.flaggedCount,
+    replaced_count: record.replacedCount,
+    edited_count: record.editedCount,
+    kept_count: record.keptCount,
+  });
+
+  if (error) {
+    console.error("check_events 기록 실패:", error.code, error.message);
+    return { ok: false };
+  }
+  return { ok: true };
+}
+
 type ReviewRequest = {
   visitorId: string;
   checkId: string;
@@ -57,8 +104,7 @@ type ReviewRequest = {
 };
 
 export type ReviewResponse =
-  | { ok: true; reviews: SentenceReview[] }
-  | { ok: false };
+  { ok: true; reviews: SentenceReview[] } | { ok: false };
 
 // 문장마다 바탕 자료에 근거가 있는지 Claude에게 묻는다. (S4)
 // 문서와 바탕 자료는 Claude에게 보내기만 하고 어디에도 저장하지 않는다. (D12)
@@ -114,7 +160,10 @@ async function askClaude(
       fallbacks: "default",
       system: REVIEW_SYSTEM_PROMPT,
       messages: [
-        { role: "user", content: buildReviewUserMessage(sentences, sourceText) },
+        {
+          role: "user",
+          content: buildReviewUserMessage(sentences, sourceText),
+        },
       ],
       output_config: { format: betaZodOutputFormat(ReviewOutputSchema) },
     });
