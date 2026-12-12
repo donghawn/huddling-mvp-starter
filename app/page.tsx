@@ -1,4 +1,5 @@
 import { UploadForm } from "./upload-form";
+import { WideScreenOnly } from "./wide-screen-only";
 
 export default function Home() {
   return (
@@ -12,7 +13,9 @@ export default function Home() {
           저장돼요.
         </p>
       </header>
-      <UploadForm />
+      <WideScreenOnly>
+        <UploadForm />
+      </WideScreenOnly>
     </main>
   );
 }
