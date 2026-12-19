@@ -1,0 +1,17 @@
+{
+  "name": "박지성",
+  "age": 30,
+  "source": "Wikipedia (EN) · Park Ji-sung",
+  "url": "https://en.wikipedia.org/wiki/Park_Ji-sung",
+  "year": "2011",
+  "job": "축구선수",
+  "region": "국내",
+  "tag": "선택",
+  "type": "사건",
+  "story": "맨체스터 유나이티드와 재계약했다. 새 계약 기간은 2012–13시즌이 끝날 때까지였다.",
+  "birthDate": "1981-03-30",
+  "eventDate": "2011-08-12",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-30-04"
+}

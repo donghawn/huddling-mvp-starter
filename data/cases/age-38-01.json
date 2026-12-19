@@ -1,0 +1,17 @@
+{
+  "age": 38,
+  "name": "세리나 윌리엄스",
+  "year": "2020",
+  "source": "The Guardian",
+  "tag": "복귀",
+  "story": "오클랜드 대회에서 약 3년 만에 단식 우승을 거뒀다. 경기 뒤 오랜만에 우승한 기쁨을 전했다.",
+  "type": "발언",
+  "url": "https://www.theguardian.com/sport/2020/jan/12/serena-williams-auckland-classic-jessica-pegula",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "테니스선수",
+  "field": "스포츠",
+  "id": "age-38-01"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "박보검",
+  "age": 20,
+  "source": "Wikipedia (EN) · Park Bo-gum",
+  "url": "https://en.wikipedia.org/wiki/Park_Bo-gum",
+  "year": "2014",
+  "job": "배우",
+  "region": "국내",
+  "tag": "배움",
+  "type": "사건",
+  "story": "배우로 활동하던 중 명지대학교에 들어가 뮤지컬을 공부하기 시작했다.",
+  "birthDate": "1993-06-16",
+  "eventDate": "2014-03",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "연기·방송",
+  "id": "age-20-04"
+}

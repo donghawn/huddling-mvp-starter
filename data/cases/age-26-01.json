@@ -1,0 +1,17 @@
+{
+  "age": 26,
+  "name": "손흥민",
+  "year": "2018",
+  "source": "AS",
+  "tag": "팀워크",
+  "story": "아시안게임 일본과의 결승에서 연장전 선제골에 관여했다. 한국은 연장전 끝에 금메달을 땄다.",
+  "type": "사건",
+  "url": "https://en.as.com/en/2018/09/01/soccer/1535814874_396018.html",
+  "region": "국내",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "축구선수",
+  "field": "스포츠",
+  "id": "age-26-01"
+}

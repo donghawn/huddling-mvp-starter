@@ -1,0 +1,17 @@
+{
+  "name": "찰스 다윈",
+  "age": 22,
+  "source": "Wikipedia (EN) · Charles Darwin",
+  "url": "https://en.wikipedia.org/wiki/Charles_Darwin",
+  "year": "1831",
+  "job": "생물학자",
+  "region": "해외",
+  "tag": "탐색",
+  "type": "사건",
+  "story": "여러 차례 미뤄진 끝에 비글호가 출항했다. 이후 약 5년 동안 지질을 조사하고 자연사 표본을 모았다.",
+  "birthDate": "1809-02-12",
+  "eventDate": "1831-12-27",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "과학·기술",
+  "id": "age-22-05"
+}

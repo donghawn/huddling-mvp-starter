@@ -1,0 +1,17 @@
+{
+  "name": "이세돌",
+  "age": 33,
+  "source": "Wikipedia (EN) · Lee Se-dol",
+  "url": "https://en.wikipedia.org/wiki/Lee_Se-dol",
+  "year": "2016",
+  "job": "바둑기사",
+  "region": "국내",
+  "tag": "도전",
+  "type": "사건",
+  "story": "인공지능 알파고와 다섯 판을 뒀다. 세 판을 연달아 내준 뒤 네 번째 판에서 승리했다.",
+  "birthDate": "1983-03-02",
+  "eventDate": "2016-03-09",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-33-03"
+}

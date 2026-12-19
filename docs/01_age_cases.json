@@ -1,0 +1,202 @@
+[
+  {
+    "age": 20,
+    "name": "빌리 아일리시",
+    "year": "2022",
+    "source": "LA Times",
+    "tag": "무대",
+    "story": "코첼라의 헤드라이너로 무대에 오른 그는 자신이 이 자리에 서는 게 이상하다는 취지의 말을 관객에게 했다.",
+    "type": "발언",
+    "url": "https://www.latimes.com/entertainment-arts/music/story/2022-04-15/coachella-2022-live-updates-harry-styles-billie-eilish-weeknd"
+  },
+  {
+    "age": 21,
+    "name": "스티븐 호킹",
+    "year": "1963",
+    "source": "The Guardian",
+    "tag": "변화",
+    "story": "운동신경원 질환을 진단받았다. 이후 블랙홀과 우주를 연구하는 물리학자로 활동했다.",
+    "type": "사건",
+    "url": "https://www.theguardian.com/science/2012/jan/08/stephen-hawking-birthday-70"
+  },
+  {
+    "age": 22,
+    "name": "말랄라 유사프자이",
+    "year": "2020",
+    "source": "The New York Times",
+    "tag": "다음 단계",
+    "story": "옥스퍼드에서 학위 과정을 마친 날, 다음에 뭘 할지는 모르겠다고 썼다. 당장의 계획은 잠과 독서, 넷플릭스였다.",
+    "type": "발언",
+    "url": "https://www.sltrib.com/news/nation-world/2020/06/19/malala-yousafzai/801-237-2900/"
+  },
+  {
+    "age": 23,
+    "name": "오사카 나오미",
+    "year": "2021",
+    "source": "Reuters",
+    "tag": "멈춤",
+    "story": "기자회견을 둘러싼 논란 속에서 자신의 안녕과 대회 참가자들을 고려해 프랑스 오픈에서 기권한다고 밝혔다.",
+    "type": "발언",
+    "url": "https://www.nippon.com/en/news/reu20210601KCN2DC1P9/tennis-osaka-withdraws-from-french-open-in-wake-of-row-over-media-boycott.html"
+  },
+  {
+    "age": 24,
+    "name": "시몬 바일스",
+    "year": "2021",
+    "source": "Reuters",
+    "tag": "멈춤",
+    "story": "도쿄 올림픽 체조 단체전에서 도마를 한 번 뛴 뒤 물러났다. 이후 공중에서 몸의 위치 감각을 잃는 현상을 겪었다고 설명했다.",
+    "type": "회고",
+    "url": "https://www.nippon.com/en/news/reu20210928KBN2GN274/"
+  },
+  {
+    "age": 25,
+    "name": "J. K. 롤링",
+    "year": "1990",
+    "source": "The Diane Rehm Show",
+    "tag": "상실",
+    "story": "스물다섯에 어머니를 잃었다. 훗날 이 경험이 자신에게 깊은 영향을 줬고 작품에도 반영됐다고 말했다.",
+    "type": "회고",
+    "url": "https://dianerehm.org/shows/2016-12-29/j-k-rowling-rebroadcast/"
+  },
+  {
+    "age": 26,
+    "name": "손흥민",
+    "year": "2018",
+    "source": "AS",
+    "tag": "팀워크",
+    "story": "아시안게임 일본과의 결승에서 연장전 선제골에 관여했다. 한국은 연장전 끝에 금메달을 땄다.",
+    "type": "사건",
+    "url": "https://en.as.com/en/2018/09/01/soccer/1535814874_396018.html"
+  },
+  {
+    "age": 27,
+    "name": "빈센트 반 고흐",
+    "year": "1880",
+    "source": "Rijksmuseum",
+    "tag": "진로 전환",
+    "story": "여러 차례 거처와 직업을 바꾼 뒤 스물일곱에 미술가가 되기로 결심했다.",
+    "type": "사건",
+    "url": "https://www.rijksmuseum.nl/en/collection/node/Vincent-van-Gogh--2ee8d593647611d5c347ad2d490afbfe"
+  },
+  {
+    "age": 28,
+    "name": "RM",
+    "year": "2022",
+    "source": "Hypebeast",
+    "tag": "첫 작품",
+    "story": "첫 솔로 정규 앨범 《Indigo》를 발표했다. 인터뷰에서 오래 미룬 숙제를 마친 듯 후련하다고 말했다.",
+    "type": "발언",
+    "url": "https://hypebeast.com/2022/12/bts-rm-solo-debut-album-indigo-release-interview"
+  },
+  {
+    "age": 29,
+    "name": "아이유(이지은)",
+    "year": "2022",
+    "source": "연합뉴스",
+    "tag": "기대와 부담",
+    "story": "영화 《브로커》 인터뷰에서 첫 영화의 성과가 경력의 정점으로 남지 않도록 앞으로 더 잘해야 한다는 부담을 이야기했다.",
+    "type": "발언",
+    "url": "https://en.yna.co.kr/view/AEN20220607007800315"
+  },
+  {
+    "age": 30,
+    "name": "스티브 잡스",
+    "year": "1985",
+    "source": "Stanford",
+    "tag": "경력 단절",
+    "story": "공동 창업한 애플을 떠났다. 이후 몇 달 동안 무엇을 해야 할지 몰랐고, 여전히 그 일을 좋아한다는 걸 깨닫고 다시 시작했다고 회고했다.",
+    "type": "회고",
+    "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+  },
+  {
+    "age": 31,
+    "name": "진",
+    "year": "2024",
+    "source": "The Straits Times",
+    "tag": "첫 작품",
+    "story": "첫 솔로 앨범 《Happy》 발매를 앞두고 타이틀곡 〈Running Wild〉의 포스터를 공개했다.",
+    "type": "사건",
+    "url": "https://www.straitstimes.com/life/entertainment/bts-jin-to-spread-happiness-with-first-solo-album-happy"
+  },
+  {
+    "age": 32,
+    "name": "테일러 스위프트",
+    "year": "2022",
+    "source": "The Independent",
+    "tag": "다른 버전",
+    "story": "열 번째 정규 앨범 《Midnights》를 발표한 지 세 시간 만에 추가 곡을 담은 확장판을 내놓았다.",
+    "type": "사건",
+    "url": "https://www.independent.co.uk/life-style/love-sex/taylor-swift-mastermind-midnights-reactions-b2212880.html"
+  },
+  {
+    "age": 33,
+    "name": "리오넬 메시",
+    "year": "2020",
+    "source": "Reuters",
+    "tag": "진로 전환",
+    "story": "오랫동안 뛰었던 FC 바르셀로나에 팀을 떠나겠다는 의사를 전달했다. 이때의 사건은 이적 요청이다.",
+    "type": "사건",
+    "url": "https://www.stabroeknews.com/2020/08/26/sports/barca-in-new-turmoil-after-messi-tells-club-he-wants-to-leave/"
+  },
+  {
+    "age": 34,
+    "name": "레이디 가가",
+    "year": "2020",
+    "source": "CBS Sunday Morning",
+    "tag": "자기 이해",
+    "story": "인터뷰에서 대중에게 보이는 모습 뒤의 고통과 무대 위의 자신과 일상의 자신을 받아들이는 과정을 이야기했다.",
+    "type": "회고",
+    "url": "https://www.cbs.com/shows/video/HAi408GIuu1MYIXzdGzJX8qgEU9fQRrg/"
+  },
+  {
+    "age": 35,
+    "name": "로저 페더러",
+    "year": "2017",
+    "source": "Australian Open",
+    "tag": "복귀",
+    "story": "부상에서 돌아온 호주 오픈 결승에서 나달을 만났다. 마지막 세트 1대 3에서 경기를 뒤집어 우승했다.",
+    "type": "사건",
+    "url": "https://ausopen.com/articles/news/celebrating-25-years-rod-laver-arena"
+  },
+  {
+    "age": 36,
+    "name": "아델",
+    "year": "2024",
+    "source": "Sky News",
+    "tag": "휴식",
+    "story": "뮌헨 공연에서 남은 공연 일정을 마친 뒤에는 쉴 시간이 필요하고, 그동안 만들어 온 삶을 살고 싶다고 팬들에게 말했다.",
+    "type": "발언",
+    "url": "https://news.sky.com/story/adele-to-step-away-from-music-for-an-incredibly-long-time-to-live-new-life-13208362"
+  },
+  {
+    "age": 37,
+    "name": "스티븐 연",
+    "year": "2021",
+    "source": "CBS News",
+    "tag": "인정",
+    "story": "《미나리》로 아시아계 미국인 배우 최초로 아카데미 남우주연상 후보에 올랐다.",
+    "type": "사건",
+    "url": "https://www.cbsnews.com/news/steven-yuen-oscars-history-asian-american-best-actor/"
+  },
+  {
+    "age": 38,
+    "name": "세리나 윌리엄스",
+    "year": "2020",
+    "source": "The Guardian",
+    "tag": "복귀",
+    "story": "오클랜드 대회에서 약 3년 만에 단식 우승을 거뒀다. 경기 뒤 오랜만에 우승한 기쁨을 전했다.",
+    "type": "발언",
+    "url": "https://www.theguardian.com/sport/2020/jan/12/serena-williams-auckland-classic-jessica-pegula"
+  },
+  {
+    "age": 39,
+    "name": "토니 모리슨",
+    "year": "1970",
+    "source": "Connecticut Public",
+    "tag": "첫 작품",
+    "story": "두 아들을 키우며 서른아홉에 첫 장편소설 《가장 푸른 눈》을 출간했다.",
+    "type": "사건",
+    "url": "https://www.ctpublic.org/arts-and-culture/2019-08-06/toni-morrison-the-personal-as-universal"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "셀레나 고메즈",
+  "age": 21,
+  "source": "Wikipedia (EN) · Selena Gomez",
+  "url": "https://en.wikipedia.org/wiki/Selena_Gomez",
+  "year": "2013",
+  "job": "가수",
+  "region": "해외",
+  "tag": "휴식",
+  "type": "사건",
+  "story": "북미와 유럽 공연을 마친 뒤 자신을 위한 시간을 갖기 위해 호주와 아시아 투어 일정을 취소했다.",
+  "birthDate": "1992-07-22",
+  "eventDate": "2013-12",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-21-04"
+}

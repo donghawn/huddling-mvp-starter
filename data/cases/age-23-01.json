@@ -1,0 +1,17 @@
+{
+  "age": 23,
+  "name": "오사카 나오미",
+  "year": "2021",
+  "source": "Reuters",
+  "tag": "멈춤",
+  "story": "기자회견을 둘러싼 논란 속에서 자신의 안녕과 대회 참가자들을 고려해 프랑스 오픈에서 기권한다고 밝혔다.",
+  "type": "발언",
+  "url": "https://www.nippon.com/en/news/reu20210601KCN2DC1P9/tennis-osaka-withdraws-from-french-open-in-wake-of-row-over-media-boycott.html",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "테니스선수",
+  "field": "스포츠",
+  "id": "age-23-01"
+}

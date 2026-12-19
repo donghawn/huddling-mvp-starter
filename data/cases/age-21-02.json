@@ -1,0 +1,17 @@
+{
+  "age": 21,
+  "name": "안세영",
+  "year": "2023",
+  "source": "연합뉴스",
+  "tag": "역경",
+  "story": "아시안게임 여자 단식 결승에서 무릎을 다쳐 치료를 받았다. 경기를 재개한 뒤 금메달을 땄다.",
+  "job": "배드민턴선수",
+  "type": "사건",
+  "url": "https://en.yna.co.kr/view/AEN20231007005051320",
+  "region": "국내",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "field": "스포츠",
+  "id": "age-21-02"
+}

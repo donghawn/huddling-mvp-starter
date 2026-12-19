@@ -1,0 +1,17 @@
+{
+  "name": "마리 퀴리",
+  "age": 31,
+  "source": "Wikipedia (EN) · Marie Curie",
+  "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+  "year": "1898",
+  "job": "과학자",
+  "region": "해외",
+  "tag": "연구",
+  "type": "사건",
+  "story": "피에르 퀴리와 함께 새 원소의 존재를 발표했다. 두 사람은 그 원소에 라듐이라는 이름을 붙였다.",
+  "birthDate": "1867-11-07",
+  "eventDate": "1898-12-26",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "과학·기술",
+  "id": "age-31-03"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "앤디 머리",
+  "age": 25,
+  "source": "Wikipedia (EN) · Andy Murray",
+  "url": "https://en.wikipedia.org/wiki/Andy_Murray",
+  "year": "2012",
+  "job": "테니스선수",
+  "region": "해외",
+  "tag": "재도전",
+  "type": "사건",
+  "story": "윔블던 결승에서 페더러에게 패한 지 4주 뒤, 같은 코트에서 열린 런던 올림픽 결승에서 페더러를 꺾었다.",
+  "birthDate": "1987-05-15",
+  "eventDate": "2012-08",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-25-05"
+}

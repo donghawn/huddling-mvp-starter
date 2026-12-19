@@ -1,0 +1,17 @@
+{
+  "name": "오타니 쇼헤이",
+  "age": 23,
+  "source": "Wikipedia (EN) · Shohei Ohtani",
+  "url": "https://en.wikipedia.org/wiki/Shohei_Ohtani",
+  "year": "2017",
+  "job": "야구선수",
+  "region": "해외",
+  "tag": "전환",
+  "type": "사건",
+  "story": "일본 프로야구를 거쳐 메이저리그 로스앤젤레스 에인절스와 계약했다.",
+  "birthDate": "1994-07-05",
+  "eventDate": "2017-12-09",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-23-04"
+}

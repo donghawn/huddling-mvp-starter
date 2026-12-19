@@ -1,0 +1,17 @@
+{
+  "name": "메리 셸리",
+  "age": 20,
+  "source": "Wikipedia (EN) · Mary Shelley",
+  "url": "https://en.wikipedia.org/wiki/Mary_Shelley",
+  "year": "1818",
+  "job": "작가",
+  "region": "해외",
+  "tag": "첫 작품",
+  "type": "사건",
+  "story": "짧은 이야기로 출발해 장편으로 키운 첫 소설 《프랑켄슈타인》이 세상에 나왔다.",
+  "birthDate": "1797-08-30",
+  "eventDate": "1818-01-01",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "문학·미술",
+  "id": "age-20-05"
+}

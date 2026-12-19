@@ -1,0 +1,17 @@
+{
+  "name": "로제",
+  "age": 24,
+  "source": "Wikipedia (EN) · Rosé (singer)",
+  "url": "https://en.wikipedia.org/wiki/Ros%C3%A9_(singer)",
+  "year": "2021",
+  "job": "가수",
+  "region": "국내",
+  "tag": "도전",
+  "type": "사건",
+  "story": "블랙핑크로 활동하던 중 자신의 이름으로 첫 솔로 싱글 앨범 《R》을 냈다.",
+  "birthDate": "1997-02-11",
+  "eventDate": "2021-03",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-24-02"
+}

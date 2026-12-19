@@ -1,0 +1,17 @@
+{
+  "age": 30,
+  "name": "스티브 잡스",
+  "year": "1985",
+  "source": "Stanford",
+  "tag": "경력 단절",
+  "story": "공동 창업한 애플을 떠났다. 이후 몇 달 동안 무엇을 해야 할지 몰랐고, 여전히 그 일을 좋아한다는 걸 깨닫고 다시 시작했다고 회고했다.",
+  "type": "회고",
+  "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "창업가",
+  "field": "창업·경영",
+  "id": "age-30-01"
+}

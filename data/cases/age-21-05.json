@@ -1,0 +1,17 @@
+{
+  "name": "에드 시런",
+  "age": 21,
+  "source": "Wikipedia (EN) · Ed Sheeran",
+  "url": "https://en.wikipedia.org/wiki/Ed_Sheeran",
+  "year": "2012",
+  "job": "가수",
+  "region": "해외",
+  "tag": "협업",
+  "type": "사건",
+  "story": "원 디렉션이 두 번째 정규 앨범을 냈다. 에드 시런은 이 앨범에 두 곡을 보탰다.",
+  "birthDate": "1991-02-17",
+  "eventDate": "2012-11",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-21-05"
+}

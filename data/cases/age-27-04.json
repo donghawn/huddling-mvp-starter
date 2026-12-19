@@ -1,0 +1,17 @@
+{
+  "name": "우사인 볼트",
+  "age": 27,
+  "source": "Wikipedia (EN) · Usain Bolt",
+  "url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+  "year": "2014",
+  "job": "육상선수",
+  "region": "해외",
+  "tag": "멈춤",
+  "type": "사건",
+  "story": "허벅지 뒤쪽 근육을 다쳤다. 부상으로 9주 동안 훈련을 쉬어야 했다.",
+  "birthDate": "1986-08-21",
+  "eventDate": "2014-03",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-27-04"
+}

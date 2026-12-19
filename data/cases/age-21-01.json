@@ -1,0 +1,17 @@
+{
+  "age": 21,
+  "name": "스티븐 호킹",
+  "year": "1963",
+  "source": "The Guardian",
+  "tag": "변화",
+  "story": "운동신경원 질환을 진단받았다. 이후 블랙홀과 우주를 연구하는 물리학자로 활동했다.",
+  "type": "사건",
+  "url": "https://www.theguardian.com/science/2012/jan/08/stephen-hawking-birthday-70",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "물리학자",
+  "field": "과학·기술",
+  "id": "age-21-01"
+}

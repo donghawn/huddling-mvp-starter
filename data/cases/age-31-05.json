@@ -1,0 +1,17 @@
+{
+  "name": "조지 오웰",
+  "age": 31,
+  "source": "Wikipedia (EN) · George Orwell",
+  "url": "https://en.wikipedia.org/wiki/George_Orwell",
+  "year": "1935",
+  "job": "작가",
+  "region": "해외",
+  "tag": "출간",
+  "type": "사건",
+  "story": "소설 《목사의 딸》을 출간했다. 《동물농장》과 《1984》를 발표하기 훨씬 전이었다.",
+  "birthDate": "1903-06-25",
+  "eventDate": "1935-03-11",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "문학·미술",
+  "id": "age-31-05"
+}

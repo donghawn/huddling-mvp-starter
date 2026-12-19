@@ -1,0 +1,17 @@
+{
+  "age": 24,
+  "name": "시몬 바일스",
+  "year": "2021",
+  "source": "Reuters",
+  "tag": "멈춤",
+  "story": "도쿄 올림픽 체조 단체전에서 도마를 한 번 뛴 뒤 물러났다. 이후 공중에서 몸의 위치 감각을 잃는 현상을 겪었다고 설명했다.",
+  "type": "회고",
+  "url": "https://www.nippon.com/en/news/reu20210928KBN2GN274/",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "체조선수",
+  "field": "스포츠",
+  "id": "age-24-01"
+}

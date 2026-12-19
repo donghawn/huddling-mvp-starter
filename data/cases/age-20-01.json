@@ -1,0 +1,17 @@
+{
+  "age": 20,
+  "name": "빌리 아일리시",
+  "year": "2022",
+  "source": "LA Times",
+  "tag": "무대",
+  "story": "코첼라의 헤드라이너로 무대에 오른 그는 자신이 이 자리에 서는 게 이상하다는 취지의 말을 관객에게 했다.",
+  "type": "발언",
+  "url": "https://www.latimes.com/entertainment-arts/music/story/2022-04-15/coachella-2022-live-updates-harry-styles-billie-eilish-weeknd",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "가수",
+  "field": "음악",
+  "id": "age-20-01"
+}

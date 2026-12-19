@@ -1,0 +1,17 @@
+{
+  "age": 35,
+  "name": "로저 페더러",
+  "year": "2017",
+  "source": "Australian Open",
+  "tag": "복귀",
+  "story": "부상에서 돌아온 호주 오픈 결승에서 나달을 만났다. 마지막 세트 1대 3에서 경기를 뒤집어 우승했다.",
+  "type": "사건",
+  "url": "https://ausopen.com/articles/news/celebrating-25-years-rod-laver-arena",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "테니스선수",
+  "field": "스포츠",
+  "id": "age-35-01"
+}
