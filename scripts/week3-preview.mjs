@@ -30,6 +30,7 @@ for (const path of [
   "public/fonts/pixelify-sans",
   "public/fonts/jersey-10",
   "public/archive-mark.svg",
+  "public/life-history-share.png",
   ...[
     "guide.tsx",
     "guide.css",
