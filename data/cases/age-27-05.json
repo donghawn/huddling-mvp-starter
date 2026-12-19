@@ -1,0 +1,17 @@
+{
+  "name": "일론 머스크",
+  "age": 27,
+  "source": "Wikipedia (EN) · Elon Musk",
+  "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+  "year": "1999",
+  "job": "창업가",
+  "region": "해외",
+  "tag": "전환",
+  "type": "사건",
+  "story": "공동 창업한 소프트웨어 회사 집투를 컴팩이 인수했다. 처음 세운 회사를 떠나는 전환점이었다.",
+  "birthDate": "1971-06-28",
+  "eventDate": "1999-02",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "창업·경영",
+  "id": "age-27-05"
+}

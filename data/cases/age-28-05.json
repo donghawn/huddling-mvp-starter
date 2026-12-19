@@ -1,0 +1,17 @@
+{
+  "name": "마이클 펠프스",
+  "age": 28,
+  "source": "Wikipedia (EN) · Michael Phelps",
+  "url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+  "year": "2014",
+  "job": "수영선수",
+  "region": "해외",
+  "tag": "복귀",
+  "type": "사건",
+  "story": "런던 올림픽을 마치고 은퇴했던 그가 2014년 4월 다시 경기에 나섰다.",
+  "birthDate": "1985-06-30",
+  "eventDate": "2014-04",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-28-05"
+}

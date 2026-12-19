@@ -1,0 +1,17 @@
+{
+  "name": "르브론 제임스",
+  "age": 29,
+  "source": "Wikipedia (EN) · LeBron James",
+  "url": "https://en.wikipedia.org/wiki/LeBron_James",
+  "year": "2014",
+  "job": "농구선수",
+  "region": "해외",
+  "tag": "전환",
+  "type": "사건",
+  "story": "마이애미 히트와의 계약을 조기에 끝내는 선택을 했다. 다음 팀을 직접 정할 수 있는 자유계약선수가 됐다.",
+  "birthDate": "1984-12-30",
+  "eventDate": "2014-06",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-29-05"
+}

@@ -1,61 +1,66 @@
-# 01. 시장조사 — AI가 쓴 문서, 어디까지 믿을 수 있나
+> **현재 방향은 [지금 내 나이에 — 유명인 이야기](01_age_cases.md)로 돌아왔다.** [일반인 경험담 조사](01_market_experiences.md)는 비교용으로 보존한다.
 
-- 조사일: 2026-12-05 · 상태: 초안
-- 방법: 웹 검색과 실제 글 열람 (Reddit 글 9개, Google Gemini 커뮤니티 글 2개, 블로그 2개)
-- 확인 범위: 아래 링크와 날짜는 브라우저 조사 도구(Aside)가 글을 직접 열어 확인한 것이다. 내가 링크를 하나씩 다시 열어 보지는 않았으니, 제출 전에 두세 개는 직접 눌러 확인하는 것이 좋다.
+# 01. 시장조사 — 지금 내 나이에
 
-**내가 풀 문제:** AI가 만들어 준 문서를 어디까지 믿어야 하는지 알 수 없어서, 다시 확인해야 하는 상황이 생긴다.
-(대상: AI로 문서를 작성하는 디자이너·기획자 / 순간: 업무를 결정하고 보고할 때)
+2026-12-20 · 1주차 · 공개 자료 조사
 
----
+**첫 결정 제안** 나이별 인물 검색은 이미 여러 곳에서 제공한다. 먼저 같은 인물의 같은 나이를 다룬 두 가지 글을 읽혀 보자. 당시의 막막함을 당사자가 어떻게 설명했는지 담았을 때 독자가 자신과 비교하는 마음이 줄어드는지가 핵심이다.
 
-## 지금 사람들은 이렇게 풀고 있다
+**사용 장면 가설** 이직이나 진로 전환을 고민하던 사람이 또래의 성취를 보고 조급해진 날, 평소 좋아하는 인물이 자기 나이에는 무엇을 했는지 찾아본다. 호기심으로 열고, 당시의 선택과 불확실성을 읽고, 자신의 상황을 조금 다르게 바라본다. 이 흐름은 아직 가설이다.
 
-| 유형 | 서비스·방법 | 누가 쓰나 | 잘하는 것 | 불만 | 출처·날짜 |
-|---|---|---|---|---|---|
-| 직접 경쟁 | Gemini '답변 재확인' 기능 | 답을 그대로 쓰기 전에 확인하고 싶은 Gemini 사용자 | 답변 문장마다 Google 검색과 대조해 비슷한 내용이 있으면 초록, 못 찾으면 주황으로 표시. 무료 | "it never works... It is important because Gemini can have hallucinations every so often." (아예 작동하지 않음) | [Google Gemini 커뮤니티](https://support.google.com/gemini/thread/310761331/double-check-function-with-the-google-sign-not-working-on-gemini?hl=en) · 2024-12-01 |
-| 직접 경쟁 | 〃 | 〃 | 〃 | "It does seem to be just gone for me" / "Most useless feature ever" (버튼이 사라졌고, 쓸모없다는 반응) | [Reddit r/Bard](https://www.reddit.com/r/Bard/comments/1o4vws5/question_doublecheck_feature_gone_or_just_paid/) · 2025-10-12 |
-| 직접 경쟁 | 〃 | 〃 | 〃 | "this retroactive double-checking is misleading" (답을 만든 근거가 아니라 나중에 검색해서 맞춰 보는 방식이라 세부 내용은 확인하지 못함) | [서비스 분석 블로그](https://featureorfuture.substack.com/p/future-or-friction-google-geminis) · 2024-08-19 (검색 결과에 나온 날짜) |
-| 직접 경쟁 | Originality.ai 팩트·환각 체커 | 작가, 에디터, 마케터, 교사·학생, 기업 콘텐츠팀 | 문장마다 사실일 가능성을 판정하고 이유와 출처 링크를 보여 줌 | 이 기능에 대한 실제 사용자 불만 글은 찾지 못했다. | [공식 페이지](https://originality.ai/fact-hallucination-checker) · 날짜 표기 없음 |
-| 간접 경쟁 | Perplexity | 금융·법무·업무 리서치를 하는 사람 | 답변 문장 옆에 출처 링크를 붙여 줌 | "I used this data for my professional work... I opened the source, there was no mention of this data there." (업무에 쓴 숫자가 출처에 없었음) | [Reddit r/perplexity_ai](https://www.reddit.com/r/perplexity_ai/comments/1j02znl/perplexity_keeps_on_making_up_facts/) · 2025-02-28 |
-| 간접 경쟁 | 〃 | 〃 | 〃 | "The whole reason I use perplexity over others is for the references, but it seems they are of no extra benefit when the info is not on there." (출처를 보려고 쓰는데 그 내용이 출처에 없음) | [Reddit r/perplexity_ai](https://www.reddit.com/r/perplexity_ai/comments/1j2fw6t/anyone_else_getting_a_lot_of_numbers_and/) · 2025-03-03 |
-| 간접 경쟁 | 〃 | 〃 | 〃 | "the citations sometimes keep pointing to the original source set even when the new claims go beyond what those pages actually say" (이어서 물으면 출처 표시만 남고 내용은 출처를 벗어남) | [Reddit r/perplexity_ai](https://www.reddit.com/r/perplexity_ai/comments/1x9shfo/perplexitys_first_answer_is_often_well_sourced/) · 2026-10-19 |
-| 간접 경쟁 | NotebookLM | 계약서, 논문, 사내 자료를 올려 놓고 요약하거나 질문하는 직장인·학생 | 내가 올린 자료를 근거로 답하고, 원문 위치로 가는 인용 번호를 붙임 | "it straight up made up a clause... It absolutely would not change its position." (계약서에 없는 조항을 지어내고 끝까지 우김) | [Reddit r/notebooklm](https://www.reddit.com/r/notebooklm/comments/1n7yq79/first_legit_hallucination/) · 2025-09-04 |
-| 간접 경쟁 | 〃 | 〃 | 〃 | 인용문을 PDF에서 찾아도 없었고, 물어보니 "It admitted to using outside sources." (올린 자료만 쓴다는 설명과 달리 외부 정보를 섞음) | [Reddit r/notebooklm](https://www.reddit.com/r/notebooklm/comments/1sycj28/notebooklm_answered_a_question_based_on_outside/) · 2026-04-28 |
-| 현상 유지 | 사람이 원문과 직접 대조 | 콘텐츠 에디터, AI로 글을 쓰는 블로거·직장인 | 가장 확실하고 추가 비용이 없음 | "having my editors manually google every single stat and link... defeats the whole point of using ai in the first place." (모든 숫자와 링크를 손으로 확인하느라 AI를 쓰는 의미가 없어짐) | [Reddit r/SEO](https://www.reddit.com/r/SEO/comments/1ujoay0/fact_checking_ai_content_is_taking_longer_than/) · 2026-06-30 |
-| 현상 유지 | 〃 | 〃 | 〃 | "이게 다 귀찮지 않냐고 물으실 수 있습니다. 귀찮습니다." / "링크가 열리는지만 보고 넘어가면 안 됩니다." | [네이버 블로그](https://m.blog.naver.com/strpia/224437550139) · 2026-10-11 |
-| 현상 유지 | AI에게 출처·사실을 다시 확인해 달라고 요청 | 챗GPT, Gemini, Perplexity 일반 사용자 | 바로 할 수 있고, 다시 물으면 틀린 부분을 인정하기도 함 | "if I have To do my own research anyway what's the point of using it to start." (어차피 내가 다시 찾아봐야 하면 왜 쓰나) | [Google Gemini 커뮤니티](https://support.google.com/gemini/thread/465332841/google-ai-refuses-to-double-check-info-before-presenting-and-hallucinates-too-much?hl=en) · 2026-09-06 |
-| 현상 유지 | 〃 | 〃 | 〃 | "It's frustrating that I constantly need to say 'check again' to finally get a reliable response." (매번 '다시 확인해'라고 해야 함) | [Reddit r/GeminiAI](https://www.reddit.com/r/GeminiAI/comments/1nkzeqe/what_is_your_experience_with_google_geminis/) · 2025-09-19 |
-| 현상 유지 | 〃 | 〃 | 〃 | "When I ask the other AI, to cross check specific facts... they also hallucinate, non existing URLs." (검증을 맡긴 다른 AI도 없는 링크를 만듦) | [Reddit r/SEO](https://www.reddit.com/r/SEO/comments/1ujoay0/fact_checking_ai_content_is_taking_longer_than/) · 2026-06-30 |
+## 1. 이미 있는 선택지
 
-## 문장을 다듬어 주는 쪽 (추가 조사)
+조사일에 열람한 공개 화면과 운영자 설명 기준이다. 모든 연령의 검색 결과나 데이터 정확성을 전수 검사하지 않았다.
 
-어색한 문장을 다듬고 추상적인 문장을 구체적으로 고치는 기능을 넣기로 해서 추가로 조사했다.
+| 서비스 | 확인한 경험 | 우리에게 주는 질문 |
+|---|---|---|
+| [AgeTrail](https://agetrail.com/about/) · 한국어 | 태어난 해를 입력해 같은 나이의 사건을 모아 본다. 연도 차로 나이를 계산하고 각 기록에 출처를 제공한다. [정재형 사례](https://agetrail.com/people/jung-jae-hyung/)처럼 전환점도 다룬다. | 연표와 출처를 읽은 뒤에도 독자가 궁금해하는 당시 이야기는 무엇일까? |
+| [재능은 애매하지 않다](https://www.mangomarket.ai.kr/service/talentage) · 한국어 | 2026-12-13 검은망고 등록 소개에 따르면 만 나이·분야별 카드, 대표 업적을 이룬 시점 비교, 평균 나이와 이미지 저장을 제공한다. 제작자도 조급함을 줄이는 문제를 언급했다. 서비스 본체는 열리지 않아 소개만 확인했다. | 성취 시점을 집계해 보여주면 안심할까, 새로운 기준이 생길까? |
+| [Age Factbook](https://agefactbook.com/at-your-age/) · 영어 | 현재 나이에 이룬 성취와 이후 나이의 성취를 함께 보여준다. 뒤늦게 알려진 인물을 소개하고 정해진 성공 시한은 없다고 안내한다. | 늦게 성공한 결말을 읽는 것과 그때 무엇을 했는지 읽는 것 중 어느 쪽이 더 남을까? |
+| [When They Were](https://whentheywere.com/) · 영어 | 생일로 같은 나이의 성취를 보여주는 개인화 연표를 제안한다. 열람 화면에는 업적 0건으로 표시돼 실제 수록 범위는 미확인이다. | 생일 입력 없이 만 나이 하나로 궁금증을 풀 수 있을까? |
+| [Bloom](https://bloomsite.wordpress.com/about/) · 영어, 편집 콘텐츠 | 첫 주요 작품을 40세 이후에 발표한 작가를 인터뷰와 에세이로 조명한다. 기존 사이트에서 Substack 이전을 안내한다. | 한 사람의 긴 이야기를 짧은 카드에서도 설득력 있게 전달할 수 있을까? |
 
-- 확인 범위: 조사 도우미가 페이지를 읽어 주는 도구로 글을 열어 인용문이 있는지 확인했다. 내가 링크를 직접 다시 열어 보지는 않았다. "누가 쓰나" 칸은 출처에 적힌 내용이 아니라 요약이다.
+**시사점** 국내에도 조급함을 줄이려는 기획이 있고 해외에도 뒤늦은 성취를 보여주는 서비스가 있다. 이 조사에서 찾은 기회는 독자가 당시 인물의 목소리를 먼저 읽고, 원할 때만 이후 결과를 펼쳐보게 하는 편집 방식이다. 독점적인 기능이나 검증된 수요로 보기는 이르다.
 
-| 유형 | 서비스·방법 | 누가 쓰나 | 잘하는 것 | 불만 | 출처·날짜 |
-|---|---|---|---|---|---|
-| 직접 경쟁 | Grammarly 문장 다시 쓰기 | 영어 메일·보고서·논문을 쓰는 사람 | 복잡한 문장을 읽기 쉽게 다시 써 주고, 말투를 골라 바꿀 수 있다 ([공식 페이지](https://www.grammarly.com/sentence-rewriter)) | "it will completly rewrite and mess up your whole paper" (글 전체를 통째로 다시 써서 엉망으로 만든다). 영어 글에 대한 불만이다. | [Trustpilot](https://www.trustpilot.com/review/grammarly.com) · 2026-10-29 |
-| 직접 경쟁 | 한국어 맞춤법 검사기 (글쓴이가 쓴 것은 브런치 내장 검사기) | 한국어 글을 내기 전에 오탈자를 확인하는 사람 | 공식 페이지를 열지 못해 확인하지 못했다 | "이 녀석은 법은 아는데 느낌을 아직 모르지요." / "맞춤법 검사기가 가르쳐준 데로 다 고치진 않습니다." (규칙은 알지만 말맛은 몰라서, 시키는 대로 다 고칠 수는 없다). 네이버·부산대 검사기를 지목한 불만 글은 찾지 못했다. | [브런치](https://brunch.co.kr/@skynoble/397) · 2022-09-28 |
-| 직접 경쟁 | DeepL Write | 번역기 DeepL을 쓰면서 글도 다듬으려는 사람 | 맞춤법·문법 교정, 문체와 어조 조정 ([공식 페이지](https://www.deepl.com/ko/write)). 한국어 문장 교정을 지원하는지는 확인하지 못했다. | 실제 사용자 불만 글은 찾지 못했다. | 없음 |
-| 간접 경쟁 | ChatGPT에 "문장 다듬어 줘"라고 시키기 | 글을 직접 쓰고 AI에 손봐 달라고 맡기는 사람 | 명확성, 흐름, 어조, 길이를 고쳐 준다 ([OpenAI 아카데미](https://openai.com/ko-KR/academy/writing/)) | "나는 ChatGPT에게 글을 맡기면서, 오히려 내 문체를 잃어버리고 있었다." / "문장은 매끄러웠지만 흐름이 어딘가 어긋나 있었고," 같은 글을 다음 날 다시 맡기자 전혀 다른 결과가 나왔다는 내용도 있다. | [브런치](https://brunch.co.kr/@paperos/155) · 2026-04-15 |
-| 현상 유지 | 직접 다시 읽고 고쳐 쓰기 | 도구 없이 혼자 고쳐 쓰는 사람 | 해당 없음 | "내가 어떤 글을 쓰려고 했는지 알고 있는 채로 글을 다시 읽는 탓인지 그런 부분들이 잘 보이지 않는다." (내가 쓴 글이라 어색한 곳이 눈에 안 들어온다). 회사 문서가 아니라 개인 글에 대한 말이다. | [브런치](https://brunch.co.kr/@chaesochae/12) · 2026-08-24 |
+## 2. 독자가 직접 남긴 이야기와 관련 연구
 
-**찾지 못한 것**
+| 자료 | 확인한 내용 | 해석의 범위 |
+|---|---|---|
+| [조은지의 브런치 에세이](https://brunch.co.kr/@joeunji012/11) · 2020-11-01 | 다른 사람을 보며 자신이 늦었다고 느꼈고, 서로 가는 방향이 다르다고 생각하면서 속도 비교를 다시 바라봤다. | 국내 개인 경험 한 건이다. 언제 성공했는지 묻는 구성 자체가 부담일 수 있다. |
+| [Hacker News 댓글과 답글](https://news.ycombinator.com/item?id=33194471) · 2022-10-13 | 어린 사람의 큰 성취를 보는 게 힘들다는 반응과 출발 시점·자원 차이를 고려해야 한다는 답글이 있었다. | 성취를 소개할 때 배경을 생략하면 생길 수 있는 문제다. 경쟁 제품 사용 후기는 아니다. |
+| [Reddit 커리어 전환 토론](https://www.reddit.com/r/bitcheswithtaste/comments/1ir9u7n/bwt_who_are_career_late_bloomers/) · 2025년 | 참여자들이 다른 일을 거쳐 원하는 직업을 얻은 과정과 소득 외에 중요하게 생각한 기준을 나눴다. | 유명인보다 평범한 또래의 경험을 더 원하는 경우도 있을 수 있다. |
+| [컬럼비아대 사범대학 연구 소개](https://www.tc.columbia.edu/articles/2016/february/learning-about-struggles-of-famous-scientists-may-help-students-succeed-in-scie/) · 2016년 | 과학자의 개인적·학문적 난관을 읽은 학생들은 과학자도 자신처럼 어려움을 겪는 사람이라고 답하는 경향이 높았다. | 학생과 과학 교육 맥락의 연구다. 성인 독자의 위로나 서비스 재방문 효과를 증명하지 않는다. |
 
-- QuillBot, Wordtune은 리뷰 페이지를 열지 못해 표에 넣지 않았다.
-- "다듬으면서 없는 내용을 덧붙인다", "원래 자료와 상관없이 고친다"는 한국어 불만 글은 찾지 못했다. 이 불편은 본인 경험에만 근거가 있다.
+직접 경쟁 서비스의 독립적인 이용 후기, 국내 방문자 수, 공유율, 지불 의사를 확인하지 못했다. 제품이 존재한다는 사실과 사람들이 여기서 위로를 얻는다는 주장을 구분한다.
 
----
+## 3. 같은 소재로 비교할 첫 카드
 
-## 조사에서 보이는 것
+**만 30세 · 스티브 잡스**<br>
+[스탠퍼드대가 공개한 2005년 졸업식 연설](https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says)의 두 번째 이야기를 한국어로 요약했다. 훗날 본인이 회고한 내용이다.
 
-1. **출처 링크가 붙어 있어도 믿을 수 없다.** Perplexity와 NotebookLM 사용자는 링크를 직접 열어 보고서야 그 내용이 원문에 없다는 것을 안다.
-2. **검증 기능은 있어도 쓰기 어렵다.** Gemini 재확인 기능은 버튼이 안 보이거나 작동하지 않는다는 불만이 중심이고, 내 자료가 아니라 웹 검색과 맞춰 본다.
-3. **결국 사람이 원문을 열어 대조한다.** 이 비용이 커서 "AI를 쓰는 의미가 없다"는 말까지 나온다. 내 경험(회의록과 하나씩 대조, 문서 하나에 30분)과 같다.
-4. **문장을 다듬어 주는 도구는 원래 자료를 보지 않는다.** 조사한 도구들은 글만 보고 고친다. 불만은 "통째로 바꿔 버린다", "내 글 같지 않게 된다", "시키는 대로 다 고칠 수 없다"였다. 그래서 내 서비스는 고친 문장을 제안만 하고, 제안에는 바탕 자료에 있는 내용만 쓴다.
+**A · 사건과 이후 성취**<br>
+서른 살에 스티브 잡스는 공동 창업한 애플을 떠났다. 이후 5년 동안 그는 NeXT와 픽사를 시작했고, 훗날 애플에 돌아왔다고 회고했다.
 
-## 인터뷰에서 확인할 가설
+**B · 당시에 겪은 일**<br>
+서른 살에 스티브 잡스는 공동 창업한 애플을 떠났다. 성인이 된 뒤 줄곧 몰두해 온 일이 사라지자, 몇 달 동안 무엇을 해야 할지 몰랐다고 회고했다.
 
-- **가설:** AI가 쓴 문서의 문장마다 내가 준 자료(회의록, 발표자료, 리서치 자료 등)의 어느 부분이 근거인지 보여 주고, 근거를 못 찾은 문장만 따로 표시해 주면 확인 시간이 줄어든다.
+**두 버전의 공통 선택지** 그 뒤의 이야기 보기 · 같은 나이의 다른 사람 보기 · 출처 읽기
+
+편집 원칙은 생년월일과 사건 날짜 또는 당사자가 명시한 나이로 만 나이를 확인하는 것이다. 불확실하면 정확한 나이 검색 결과에서 제외한다. 공백기만 보고 방황했다고 추측하지 않는다. 당시 발언과 훗날의 회고를 구분하며, 성공으로 끝나는 몇 사례를 모든 사람에게 적용하지 않는다.
+
+## 4. 다음 단계에서 검증할 것
+
+**첫 독자 제안** 최근 3개월 안에 이직이나 진로 전환을 고민한 20~39세 6명. 나이가 겹치는 독자를 먼저 모집해 해당 나이의 검증된 이야기 2편을 준비한다. 유명인에 대한 관심과 조급함의 변화는 따로 관찰한다.
+
+1. **기존 행동** 최근 누군가의 나이를 검색하거나 다른 사람의 경력을 찾아본 날을 묻는다. 무엇을 봤고, 보고 나서 무엇을 했는지 듣는다.
+2. **호기심** 나이 입력 화면과 인물 이름만 보여주고 자발적으로 이야기를 여는지 기록한다. 열지 않으면 그 이유를 먼저 듣는다.
+3. **읽은 뒤 변화** 한 사람에게 인물 두 명을 서로 다른 버전으로 보여준다. 사람마다 인물과 버전의 조합과 순서를 바꾼다. 읽기 전과 각 글을 읽은 뒤 조급함을 0~10점으로 묻고, 먼저 떠오른 생각을 본인 말로 듣는다.
+4. **행동** 다음 이야기 열기, 출처 확인, 자발적 저장·공유를 구분한다. 공유할 것 같다는 대답은 실제 공유로 세지 않는다.
+
+| 관찰 결과 | 다음 결정 |
+|---|---|
+| 열어 보지만 읽은 뒤 비교가 심해진다 | 비교를 자극한 문장을 찾아 고친다. 유명인 자체가 원인인지 일반인의 경험과 비교한다. |
+| 당시 이야기에 공감하지만 더 읽지는 않는다 | 한 편만으로 목적을 달성했는지 확인한다. 억지로 연속 탐색을 유도하지 않는다. |
+| 관심은 높지만 해당 나이의 이야기가 부족하다 | 정확한 나이의 자료를 확보할 수 있는 연령부터 공개한다. 인접 나이는 별도 표시한다. |
+
+첫 6명의 반응은 문구와 대상 선정에 쓸 정성 자료다. 시장 전체의 수요나 효과를 추정하지 않는다.

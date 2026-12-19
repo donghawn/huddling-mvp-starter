@@ -1,0 +1,17 @@
+{
+  "name": "싸이",
+  "age": 23,
+  "source": "Wikipedia (EN) · Psy",
+  "url": "https://en.wikipedia.org/wiki/Psy",
+  "year": "2001",
+  "job": "가수",
+  "region": "국내",
+  "tag": "데뷔",
+  "type": "사건",
+  "story": "첫 정규 앨범으로 데뷔했다. 훗날 세계에 알려진 〈강남스타일〉보다 10년 이상 앞선 시기였다.",
+  "birthDate": "1977-12-31",
+  "eventDate": "2001-01",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-23-03"
+}

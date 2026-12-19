@@ -1,0 +1,17 @@
+{
+  "name": "셰릴 샌드버그",
+  "age": 38,
+  "source": "Wikipedia (EN) · Sheryl Sandberg",
+  "url": "https://en.wikipedia.org/wiki/Sheryl_Sandberg",
+  "year": "2008",
+  "job": "기업인",
+  "region": "해외",
+  "tag": "이직",
+  "type": "사건",
+  "story": "구글을 떠나 페이스북의 최고운영책임자로 자리를 옮긴다는 소식이 발표됐다.",
+  "birthDate": "1969-08-28",
+  "eventDate": "2008-03",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "창업·경영",
+  "id": "age-38-05"
+}

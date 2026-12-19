@@ -1,27 +1,20 @@
-# 나만의 MVP 스타터
+# LIFE ARCHIVE
 
-허들링 클럽 6회차 사이클 "나만의 MVP 만들고 홍보하기"에서 쓰는 시작용 템플릿이에요.
-Next.js(App Router, TypeScript)와 Tailwind CSS로 만들어져 있어요.
+같은 나이, 다른 이야기. 만 20~39세 중 한 나이를 고르면 그 나이에 유명인들이 겪었던 일을 읽고 마음에 남는 이야기를 티켓으로 간직할 수 있는 모바일 웹 프로젝트입니다.
 
-## 이렇게 써요
+현재 기획과 개발용 데이터 준비를 마쳤습니다. 앱은 시작 화면만 있고 Supabase와 GA4는 아직 연결하지 않았습니다.
 
-1. 이 템플릿으로 내 저장소를 만들고 컴퓨터에 내려받아요.
-2. 폴더에서 처음 한 번만 필요한 프로그램을 설치해요.
-   ```bash
-   npm install
-   ```
-3. 개발 서버를 켜요.
-   ```bash
-   npm run dev
-   ```
-4. 브라우저에서 http://localhost:3000 을 열면 "나만의 MVP, 여기서 시작해요" 화면이 보여요.
+- [시장조사](docs/01_market.md) · [인터뷰 요약](docs/02_interview.md) · [도메인 스토리](docs/03_domain-story.md) · [PRD](docs/04_prd.md)
+- [구현 결정 9개](docs/decisions.md) · [개발 작업 8개](docs/slices.md) · [2주차 제출본](week2-docs.zip)
+- [개발 데이터 100건](data/README.md) · [디자인 레퍼런스](LIFE-ARCHIVE.html) 파일은 내려받아 브라우저에서 열 수 있습니다.
 
-## 폴더 안내
+개발 데이터는 출처 검토가 끝난 사례만 서비스에 공개합니다.
 
-- `CLAUDE.md` — Claude가 작업 전에 읽는 규칙이에요. 아래 "내 서비스" 칸은 필요할 때 채워요.
-- `docs/` — 1주차 문서 4개(시장조사, 인터뷰, 도메인 스토리, PRD)를 저장하는 곳이에요.
-- `app/page.tsx` — 첫 화면이에요. 여기를 고치면 화면이 바로 바뀌어요.
+## 로컬 실행
 
-## 주의
+```sh
+npm ci
+npm run dev
+```
 
-비밀 키(`.env`, API 키, 비밀번호)는 코드나 GitHub에 올리지 마세요.
+데이터 일관성은 `python3 data/check.py`로 확인합니다.

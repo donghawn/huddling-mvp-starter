@@ -1,0 +1,17 @@
+{
+  "name": "박인비",
+  "age": 32,
+  "source": "Wikipedia (EN) · Inbee Park",
+  "url": "https://en.wikipedia.org/wiki/Inbee_Park",
+  "year": "2021",
+  "job": "골프선수",
+  "region": "국내",
+  "tag": "성취",
+  "type": "사건",
+  "story": "미국 캘리포니아에서 열린 기아 클래식에서 LPGA 투어 통산 21번째 우승을 거뒀다.",
+  "birthDate": "1988-07-12",
+  "eventDate": "2021-03",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-32-04"
+}

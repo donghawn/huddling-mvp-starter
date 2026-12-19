@@ -1,0 +1,17 @@
+{
+  "age": 33,
+  "name": "리오넬 메시",
+  "year": "2020",
+  "source": "Reuters",
+  "tag": "진로 전환",
+  "story": "오랫동안 뛰었던 FC 바르셀로나에 팀을 떠나겠다는 의사를 전달했다. 이때의 사건은 이적 요청이다.",
+  "type": "사건",
+  "url": "https://www.stabroeknews.com/2020/08/26/sports/barca-in-new-turmoil-after-messi-tells-club-he-wants-to-leave/",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "축구선수",
+  "field": "스포츠",
+  "id": "age-33-01"
+}

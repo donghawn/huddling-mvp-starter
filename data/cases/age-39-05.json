@@ -1,0 +1,17 @@
+{
+  "name": "코비 브라이언트",
+  "age": 39,
+  "source": "Wikipedia (EN) · Kobe Bryant",
+  "url": "https://en.wikipedia.org/wiki/Kobe_Bryant",
+  "year": "2017",
+  "job": "농구선수",
+  "region": "해외",
+  "tag": "은퇴",
+  "type": "사건",
+  "story": "LA 레이커스가 선수 시절 그가 달았던 등번호 8번과 24번을 한날에 영구 결번으로 지정했다.",
+  "birthDate": "1978-08-23",
+  "eventDate": "2017-12-18",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-39-05"
+}

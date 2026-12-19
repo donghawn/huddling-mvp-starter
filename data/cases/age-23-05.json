@@ -1,0 +1,17 @@
+{
+  "name": "저스틴 비버",
+  "age": 23,
+  "source": "Wikipedia (EN) · Justin Bieber",
+  "url": "https://en.wikipedia.org/wiki/Justin_Bieber",
+  "year": "2017",
+  "job": "가수",
+  "region": "해외",
+  "tag": "협업",
+  "type": "사건",
+  "story": "루이스 폰시와 대디 양키가 발표한 〈Despacito〉의 리믹스 버전에 보컬로 참여했다.",
+  "birthDate": "1994-03-01",
+  "eventDate": "2017-04",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-23-05"
+}

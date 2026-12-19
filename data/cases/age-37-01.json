@@ -1,0 +1,17 @@
+{
+  "age": 37,
+  "name": "스티븐 연",
+  "year": "2021",
+  "source": "CBS News",
+  "tag": "인정",
+  "story": "《미나리》로 아시아계 미국인 배우 최초로 아카데미 남우주연상 후보에 올랐다.",
+  "type": "사건",
+  "url": "https://www.cbsnews.com/news/steven-yuen-oscars-history-asian-american-best-actor/",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "배우",
+  "field": "연기·방송",
+  "id": "age-37-01"
+}

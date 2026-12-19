@@ -1,0 +1,17 @@
+{
+  "name": "태양",
+  "age": 22,
+  "source": "Wikipedia (EN) · Taeyang",
+  "url": "https://en.wikipedia.org/wiki/Taeyang",
+  "year": "2010",
+  "job": "가수",
+  "region": "국내",
+  "tag": "첫 작품",
+  "type": "사건",
+  "story": "미니 앨범 《Hot》을 거쳐 첫 솔로 정규 앨범 《Solar》를 발표했다.",
+  "birthDate": "1988-05-18",
+  "eventDate": "2010-07",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-22-03"
+}

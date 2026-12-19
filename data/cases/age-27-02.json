@@ -1,0 +1,17 @@
+{
+  "name": "백현",
+  "age": 27,
+  "source": "Wikipedia (EN) · Baekhyun",
+  "url": "https://en.wikipedia.org/wiki/Baekhyun",
+  "year": "2019",
+  "job": "가수",
+  "region": "국내",
+  "tag": "데뷔",
+  "type": "사건",
+  "story": "엑소 멤버 중 세 번째로 솔로 데뷔에 나서 미니 앨범 《City Lights》를 공개했다.",
+  "birthDate": "1992-05-06",
+  "eventDate": "2019-07",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-27-02"
+}

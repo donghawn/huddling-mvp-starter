@@ -1,0 +1,17 @@
+{
+  "name": "스테픈 커리",
+  "age": 32,
+  "source": "Wikipedia (EN) · Stephen Curry",
+  "url": "https://en.wikipedia.org/wiki/Stephen_Curry",
+  "year": "2020",
+  "job": "농구선수",
+  "region": "해외",
+  "tag": "기록",
+  "type": "사건",
+  "story": "시카고 불스와의 경기에서 NBA 통산 3점슛 2,500개를 당시 가장 적은 경기 수로 달성했다.",
+  "birthDate": "1988-03-14",
+  "eventDate": "2020-12-27",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "스포츠",
+  "id": "age-32-05"
+}

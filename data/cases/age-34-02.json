@@ -1,0 +1,17 @@
+{
+  "age": 34,
+  "name": "김연경",
+  "year": "2022",
+  "source": "연합뉴스",
+  "tag": "복귀",
+  "story": "해외에서 활동한 뒤 다시 한국 무대로 돌아오며 흥국생명과 1년 계약을 맺었다.",
+  "job": "배구선수",
+  "type": "사건",
+  "url": "https://en.yna.co.kr/view/AEN20220621005400315",
+  "region": "국내",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "field": "스포츠",
+  "id": "age-34-02"
+}

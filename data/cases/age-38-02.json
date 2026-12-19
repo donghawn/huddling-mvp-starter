@@ -1,0 +1,17 @@
+{
+  "age": 38,
+  "name": "박찬호",
+  "year": "2011",
+  "source": "The Korea Times",
+  "tag": "전환",
+  "story": "한화 이글스와 최저 연봉으로 계약하고 입단 기자회견에서 등번호 61번 유니폼을 입었다.",
+  "job": "야구선수",
+  "type": "사건",
+  "url": "https://www.koreatimes.co.kr/sports/20111220/park-chan-ho-signs-for-minimum-salary",
+  "region": "국내",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "field": "스포츠",
+  "id": "age-38-02"
+}

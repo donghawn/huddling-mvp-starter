@@ -1,0 +1,17 @@
+{
+  "age": 23,
+  "name": "김연아",
+  "year": "2013",
+  "source": "SBS Australia",
+  "tag": "복귀",
+  "story": "소치 올림픽을 100일 앞두고 부상 후 다시 스케이트를 타고 있다고 알렸다. 마지막 올림픽을 앞둔 시기였다.",
+  "job": "피겨스케이팅선수",
+  "type": "발언",
+  "url": "https://www.sbs.com.au/news/article/ice-queen-yuna-hones-routines-ahead-of-sochi-swan-song/y38sebe9h",
+  "region": "국내",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "field": "스포츠",
+  "id": "age-23-02"
+}

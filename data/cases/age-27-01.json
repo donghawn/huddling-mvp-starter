@@ -1,0 +1,17 @@
+{
+  "age": 27,
+  "name": "빈센트 반 고흐",
+  "year": "1880",
+  "source": "Rijksmuseum",
+  "tag": "진로 전환",
+  "story": "여러 차례 거처와 직업을 바꾼 뒤 스물일곱에 미술가가 되기로 결심했다.",
+  "type": "사건",
+  "url": "https://www.rijksmuseum.nl/en/collection/node/Vincent-van-Gogh--2ee8d593647611d5c347ad2d490afbfe",
+  "region": "해외",
+  "ageBasis": "출처에 나이 명시",
+  "birthDate": null,
+  "eventDate": null,
+  "job": "화가",
+  "field": "문학·미술",
+  "id": "age-27-01"
+}

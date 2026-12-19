@@ -1,0 +1,17 @@
+{
+  "name": "스티브 워즈니악",
+  "age": 25,
+  "source": "Wikipedia (EN) · Steve Wozniak",
+  "url": "https://en.wikipedia.org/wiki/Steve_Wozniak",
+  "year": "1976",
+  "job": "엔지니어",
+  "region": "해외",
+  "tag": "창작",
+  "type": "사건",
+  "story": "애플이 회사로 출범하기 전, 개인용 컴퓨터 애플 I의 기본 설계를 완성했다.",
+  "birthDate": "1950-08-11",
+  "eventDate": "1976-03-01",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "과학·기술",
+  "id": "age-25-04"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "제인 오스틴",
+  "age": 35,
+  "source": "Wikipedia (EN) · Jane Austen",
+  "url": "https://en.wikipedia.org/wiki/Jane_Austen",
+  "year": "1811",
+  "job": "작가",
+  "region": "해외",
+  "tag": "첫 작품",
+  "type": "사건",
+  "story": "첫 출간작 《이성과 감성》에는 작가 이름 대신 ‘한 여성 지음’이라는 표기가 실렸다.",
+  "birthDate": "1775-12-16",
+  "eventDate": "1811-10",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "문학·미술",
+  "id": "age-35-04"
+}

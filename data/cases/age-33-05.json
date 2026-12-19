@@ -1,0 +1,17 @@
+{
+  "name": "마고 로비",
+  "age": 33,
+  "source": "Wikipedia (EN) · Margot Robbie",
+  "url": "https://en.wikipedia.org/wiki/Margot_Robbie",
+  "year": "2023",
+  "job": "배우",
+  "region": "해외",
+  "tag": "인정",
+  "type": "사건",
+  "story": "미국 영화 전문지 할리우드 리포터가 선정한 엔터테인먼트 업계의 영향력 있는 여성 100인에 이름을 올렸다.",
+  "birthDate": "1990-07-02",
+  "eventDate": "2023-12",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "연기·방송",
+  "id": "age-33-05"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "알베르트 아인슈타인",
+  "age": 26,
+  "source": "Wikipedia (EN) · Albert Einstein",
+  "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+  "year": "1905",
+  "job": "물리학자",
+  "region": "해외",
+  "tag": "연구",
+  "type": "사건",
+  "story": "특수상대성이론을 다룬 논문 〈움직이는 물체의 전기역학에 관하여〉가 6월 말 학술지에 접수됐다. 논문은 그해 9월에 실렸다.",
+  "birthDate": "1879-03-14",
+  "eventDate": "1905-06-30",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "과학·기술",
+  "id": "age-26-05"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "제니",
+  "age": 20,
+  "source": "Wikipedia (EN) · Jennie (singer)",
+  "url": "https://en.wikipedia.org/wiki/Jennie_(singer)",
+  "year": "2016",
+  "job": "가수",
+  "region": "국내",
+  "tag": "데뷔",
+  "type": "사건",
+  "story": "8월, 지수·로제·리사와 함께 블랙핑크로 데뷔했다. 첫 싱글 앨범의 제목은 《Square One》이었다.",
+  "birthDate": "1996-01-16",
+  "eventDate": "2016-08-08",
+  "ageBasis": "생일과 사건일 비교",
+  "field": "음악",
+  "id": "age-20-02"
+}
