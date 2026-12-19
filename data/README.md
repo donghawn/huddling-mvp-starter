@@ -1,4 +1,4 @@
-# LIFE ARCHIVE · 개발용 사례 100편
+# LIFE HISTORY · 개발용 사례 100편
 
 앱은 cases.json의 배열만 읽는다. cases/에는 같은 레코드를 한 건씩 나눠 뒀다. 초기 20건은 docs/01_age_cases.json에 보존했고 통합본에 이미 포함돼 있다.
 
